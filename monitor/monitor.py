@@ -61,7 +61,7 @@ class ErrorAPI(Exception):
 
 
 def consultar(params, intentos=6):
-    params = dict(params, ticket=os.environ["MP_TICKET"])
+    params = dict(params, ticket=os.environ["MP_TICKET"].strip())
     url = API + "?" + urllib.parse.urlencode(params)
     espera = 3
     ultimo = None
