@@ -27,6 +27,10 @@
   "organismo": "CORP NACIONAL FORESTAL",
   "region": "Región de los Lagos "
  },
+ "1043046": {
+  "organismo": "DELEGACIÓN PRESIDENCIAL REGIONAL DE ÑUBLE",
+  "region": "Región del Ñuble"
+ },
  "1046": {
   "organismo": "MINISTERIO DE OBRAS PUBLICAS DIREC CION GRAL DE OO PP DCYF",
   "region": "Región de Atacama "
@@ -103,6 +107,10 @@
   "organismo": "HOSPITAL PUERTO MONTT SERVICIO DE SALUD DEL RELONCAVI",
   "region": "Región de los Lagos "
  },
+ "1057544": {
+  "organismo": "SERVICIO DE SALUD DE TALCAHUANO HOSPITAL",
+  "region": "Región del Biobío "
+ },
  "1057547": {
   "organismo": "SERVICIO DE SALUD VALDIVIA HOSPITAL BASE",
   "region": "Región de Los Ríos"
@@ -113,6 +121,10 @@
  },
  "1057969": {
   "organismo": "SERVICIO DE SALUD METROPOLITANO NORTE",
+  "region": "Región Metropolitana de Santiago"
+ },
+ "1057972": {
+  "organismo": "SERVICIO DE SALUD SUR UNIDAD HOSPITALARI",
   "region": "Región Metropolitana de Santiago"
  },
  "1058085": {
@@ -178,6 +190,10 @@
  "1133353": {
   "organismo": "I MUNICIPALIDAD DE RAUCO",
   "region": "Región del Maule "
+ },
+ "1134384": {
+  "organismo": "I MUNICIPALIDAD DE SAN PEDRO DE ATACAMA",
+  "region": "Región de Antofagasta "
  },
  "1134432": {
   "organismo": "I MUNICIPALIDAD DE PUCHUNCAVI",
@@ -431,6 +447,10 @@
   "organismo": "MINISTERIO DE OBRAS PUBLICAS DIREC CION GRAL DE OO PP DCYF",
   "region": "Región de Antofagasta "
  },
+ "1376": {
+  "organismo": "DIRECCION GENERAL DE GENDARMERIA DE CHIL",
+  "region": "Región de Atacama "
+ },
  "1380": {
   "organismo": "HOSPITAL DOCTOR HERNAN HENRIQUEZ ARAVENA",
   "region": "Región de la Araucanía "
@@ -555,6 +575,10 @@
   "organismo": "SERVICIO NACIONAL DE REINSERCION SOCIAL JUVENIL",
   "region": "Región Metropolitana de Santiago"
  },
+ "1500781": {
+  "organismo": "CORPORACION MUNICIPAL DE DEPORTES, CULTURA, RECREACION Y FOMENTO DE HU",
+  "region": "Región Metropolitana de Santiago"
+ },
  "1501729": {
   "organismo": "I MUNICIPALIDAD DE PICHIDEGUA",
   "region": "Región del Libertador General Bernardo O´Higgins"
@@ -578,6 +602,10 @@
  "1509": {
   "organismo": "SERVICIO DE SALUD METROPOLITANO NORTE HOSPITAL DE TIL TIL",
   "region": "Región Metropolitana de Santiago"
+ },
+ "1511": {
+  "organismo": "Hospital de Constitución",
+  "region": "Región del Maule "
  },
  "1523": {
   "organismo": "SERVICIO NACIONAL ARAUCANIA SUR HOSPITAL DR ABRAHAM GODOY PENA LAUTARO",
@@ -715,6 +743,10 @@
   "organismo": "MINISTERIO DE OBRAS PUBLICAS DIREC CION GRAL DE OO PP DCYF",
   "region": "Región de Arica y Parinacota"
  },
+ "1970": {
+  "organismo": "DIRECCION GENERAL DE AERONAUTICA CIVIL",
+  "region": "Región de los Lagos "
+ },
  "1978": {
   "organismo": "SERVICIO DE SALUD DEL MAULE",
   "region": "Región del Maule "
@@ -726,6 +758,10 @@
  "2012": {
   "organismo": "DELEGACIÓN PRESIDENCIAL PROVINCIAL DE PALENA",
   "region": "Región de los Lagos "
+ },
+ "2026": {
+  "organismo": "SERVICIO SALUD VINA DEL MAR QUILLOTA",
+  "region": "Región de Valparaíso "
  },
  "2042": {
   "organismo": "Ilustre Municipalidad de Tortel",
@@ -963,6 +999,10 @@
   "organismo": "I MUNICIPALIDAD DE PUENTE ALTO",
   "region": "Región Metropolitana de Santiago"
  },
+ "2424": {
+  "organismo": "I MUNICIPALIDAD DE VINA DEL MAR",
+  "region": "Región de Valparaíso "
+ },
  "2426": {
   "organismo": "I MUNICIPALIDAD DE VALPARAISO",
   "region": "Región de Valparaíso "
@@ -1015,6 +1055,10 @@
   "organismo": "I MUNICIPALIDAD DE QUILICURA",
   "region": "Región Metropolitana de Santiago"
  },
+ "2490": {
+  "organismo": "I MUNICIPALIDAD DE PROVIDENCIA",
+  "region": "Región Metropolitana de Santiago"
+ },
  "2546": {
   "organismo": "I MUNICIPALIDAD DE PADRE LAS CASAS",
   "region": "Región de la Araucanía "
@@ -1027,6 +1071,10 @@
   "organismo": "I MUNICIPALIDAD DE SANTIAGO",
   "region": "Región Metropolitana de Santiago"
  },
+ "2585": {
+  "organismo": "I MUNICIPALIDAD DE ARICA",
+  "region": "Región de Arica y Parinacota"
+ },
  "2591": {
   "organismo": "ILUSTRE MUNICIPALIDAD DE POZO ALMONTE",
   "region": "Región de Tarapacá  "
@@ -1037,6 +1085,10 @@
  },
  "2597": {
   "organismo": "I MUNICIPALIDAD DE CONCON",
+  "region": "Región de Valparaíso "
+ },
+ "2627": {
+  "organismo": "I MUNICIPALIDAD DE PUTAENDO",
   "region": "Región de Valparaíso "
  },
  "2628": {
@@ -1054,6 +1106,10 @@
  "2660": {
   "organismo": "I MUNICIPALIDAD DE ANCUD",
   "region": "Región de los Lagos "
+ },
+ "2663": {
+  "organismo": "ILUSTRE MUNICIPALIDAD DE NATALES",
+  "region": "Región de Magallanes y de la Antártica"
  },
  "2667": {
   "organismo": "I MUNICIPALIDAD DE VITACURA",
@@ -1211,6 +1267,10 @@
   "organismo": "I MUNICIPALIDAD DE QUILLOTA",
   "region": "Región de Valparaíso "
  },
+ "2852": {
+  "organismo": "I MUNICIPALIDAD DE PUERTO VARAS",
+  "region": "Región de los Lagos "
+ },
  "2854": {
   "organismo": "I MUNICIPALIDAD DE PUERTO VARAS",
   "region": "Región de los Lagos "
@@ -1229,6 +1289,10 @@
  },
  "2928": {
   "organismo": "Ilustre Municipalidad De Quellón",
+  "region": "Región de los Lagos "
+ },
+ "2929": {
+  "organismo": "I MUNICIPALIDAD DE PALENA",
   "region": "Región de los Lagos "
  },
  "2933": {
@@ -1262,6 +1326,10 @@
  "3037": {
   "organismo": "I MUNICIPALIDAD DE LOLOL",
   "region": "Región del Libertador General Bernardo O´Higgins"
+ },
+ "3046": {
+  "organismo": "FUERZA AEREA DE CHILE COMANDO LOGISTICO",
+  "region": "Región de los Lagos "
  },
  "3069": {
   "organismo": "DIRECCION DE ABASTECIMIENTO DE LA ARMADA",
@@ -1306,6 +1374,10 @@
  "3181": {
   "organismo": "ILUSTRE MUNICIPALIDAD DE MACHALI",
   "region": "Región del Libertador General Bernardo O´Higgins"
+ },
+ "3199": {
+  "organismo": "I MUNICIPALIDAD DE LONCOCHE",
+  "region": "Región de la Araucanía "
  },
  "3211": {
   "organismo": "I MUNICIPALIDAD DE COLLIPULLI",
@@ -1399,6 +1471,10 @@
   "organismo": "MUNICIPALIDAD DE TRAIGUEN",
   "region": "Región de la Araucanía "
  },
+ "3506": {
+  "organismo": "I MUNICIPALIDAD DE TOCOPILLA",
+  "region": "Región de Antofagasta "
+ },
  "3511": {
   "organismo": "I MUNICIPALIDAD DE ILLAPEL",
   "region": "Región de Coquimbo "
@@ -1483,6 +1559,10 @@
   "organismo": "I MUNICIPALIDAD DE NOGALES",
   "region": "Región de Valparaíso "
  },
+ "3625": {
+  "organismo": "I MUNICIPALIDAD DE SAN JOSE DE MAIPO",
+  "region": "Región Metropolitana de Santiago"
+ },
  "3637": {
   "organismo": "ILUSTRE MUNICIPALIDAD DE SAN GREGORIO",
   "region": "Región de Magallanes y de la Antártica"
@@ -1494,6 +1574,10 @@
  "3656": {
   "organismo": "I MUNICIPALIDAD DE REQUINOA",
   "region": "Región del Libertador General Bernardo O´Higgins"
+ },
+ "3666": {
+  "organismo": "I MUNICIPALIDAD DE TIL TIL",
+  "region": "Región Metropolitana de Santiago"
  },
  "3668": {
   "organismo": "I MUNICIPALIDAD DE CALERA DE TANGO",
@@ -1691,6 +1775,10 @@
   "organismo": "I MUNICIPALIDAD DE LAMPA",
   "region": "Región Metropolitana de Santiago"
  },
+ "3897": {
+  "organismo": "I MUNICIPALIDAD DE FUTALEUFU",
+  "region": "Región de los Lagos "
+ },
  "3898": {
   "organismo": "I MUNICIPALIDAD DE FUTALEUFU",
   "region": "Región de los Lagos "
@@ -1701,6 +1789,10 @@
  },
  "3908": {
   "organismo": "I MUNICIPALIDAD DE RENAICO",
+  "region": "Región de la Araucanía "
+ },
+ "3920": {
+  "organismo": "I MUNICIPALIDAD DE VILLARRICA",
   "region": "Región de la Araucanía "
  },
  "3928": {
@@ -1726,6 +1818,10 @@
  "3948": {
   "organismo": "I MUNICIPALIDAD DE NAVIDAD",
   "region": "Región del Libertador General Bernardo O´Higgins"
+ },
+ "3950": {
+  "organismo": "DIRECCION SALUD RURAL",
+  "region": "Región Aysén del General Carlos Ibáñez del Campo"
  },
  "3963": {
   "organismo": "I MUNICIPALIDAD DE PEUMO",
@@ -1862,6 +1958,10 @@
  "4164": {
   "organismo": "I MUNICIPALIDAD DE DONIHUE",
   "region": "Región del Libertador General Bernardo O´Higgins"
+ },
+ "4168": {
+  "organismo": "ILUSTRE MUNICIPALIDAD DE COLBUN",
+  "region": "Región del Maule "
  },
  "4170": {
   "organismo": "Ilustre Municipalidad de Galvarino",
@@ -2070,6 +2170,10 @@
  "4584": {
   "organismo": "I MUNICIPALIDAD DE MARCHIGUE",
   "region": "Región del Libertador General Bernardo O´Higgins"
+ },
+ "4589": {
+  "organismo": "ILUSTRE MUNICIPALIDAD DE TORRES DEL PAIN",
+  "region": "Región de Magallanes y de la Antártica"
  },
  "4592": {
   "organismo": "MINISTERIO DE OBRAS PUBLICAS DIREC CION GRAL DE OO PP DCYF",
@@ -2343,6 +2447,10 @@
   "organismo": "MINISTERIO DE OBRAS PUBLICAS DIREC CION GRAL DE OO PP DCYF",
   "region": "Región de Los Ríos"
  },
+ "574": {
+  "organismo": "DR. VICTOR HUGO MOLL DE CABILDO",
+  "region": "Región de Valparaíso "
+ },
  "5740": {
   "organismo": "DIRECCION GENERAL DE GENDARMERIA DE CHIL",
   "region": "Región de Los Ríos"
@@ -2350,6 +2458,10 @@
  "5752": {
   "organismo": "I MUNICIPALIDAD DE TALCAHUANO",
   "region": "Región del Biobío "
+ },
+ "580075": {
+  "organismo": "I MUNICIPALIDAD DE LITUECHE",
+  "region": "Región del Libertador General Bernardo O´Higgins"
  },
  "582": {
   "organismo": "DELEGACIÓN PRESIDENCIAL PROVINCIAL DE CHILOÉ",
@@ -2421,6 +2533,10 @@
  },
  "621": {
   "organismo": "CENTRAL DE ABASTECIMIENTO DEL SISTEMA NACIONAL DE SERVICIO DE SALUD",
+  "region": "Región Metropolitana de Santiago"
+ },
+ "622134": {
+  "organismo": "DIVISION LOGISTICA DEL EJERCITO",
   "region": "Región Metropolitana de Santiago"
  },
  "634": {
@@ -2735,6 +2851,10 @@
   "organismo": "DIVISION LOGISTICA DEL EJERCITO",
   "region": "Región de Antofagasta "
  },
+ "935934": {
+  "organismo": "DIVISION LOGISTICA DEL EJERCITO",
+  "region": "Región de Tarapacá  "
+ },
  "941739": {
   "organismo": "UNIVERSIDAD DE TARAPACA",
   "region": "Región de Arica y Parinacota"
@@ -2770,5 +2890,9 @@
  "986278": {
   "organismo": "CENTRO DE FORMACION TECNICA DE LA REGION DE LA ARAUCANIA",
   "region": "Región de la Araucanía "
+ },
+ "998": {
+  "organismo": "MINISTERIO DE OBRAS PUBLICAS DIREC CION GRAL DE OO PP DCYF",
+  "region": "Región del Biobío "
  }
 }
