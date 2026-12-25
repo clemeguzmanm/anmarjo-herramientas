@@ -41,7 +41,7 @@ const azarRapido = n => Math.floor(Math.random() * n);
 
 function nuevaMesa(reglas, saldo, azar) {
   const M = { R: { ...REGLAS, ...reglas }, saldo, fase: 'apuesta', manos: [], crupier: [], activa: 0,
-    seguro: 0, tapada: false, resultado: null };
+    seguro: 0, tapada: false, resultado: null, otros: [], mia: [], lados: {} };
   barajar(M, azar);
   return M;
 }
@@ -57,35 +57,83 @@ const tocaBarajar = M => M.i >= M.R.corte * M.zapato.length;
 const mazosRestantes = M => (M.zapato.length - M.i) / 52;
 const cuentaReal = M => M.cuenta / Math.max(mazosRestantes(M), 0.25);
 
+// Todas las manos de jugadores en la mesa, incluida la propia mientras juega otro puesto.
+const todas = M => [...new Set([...M.manos, ...(M.mia || []), ...(M.otros || []).flatMap(p => p.manos)])];
+
 function sacar(M, visible = true) {
   if (M.i >= M.zapato.length) { // zapato agotado a mitad de mano: se barajan los descartes
-    const enMesa = new Set([...M.crupier, ...M.manos.flatMap(h => h.cartas)]);
+    const enMesa = new Set([...M.crupier, ...todas(M).flatMap(h => h.cartas)]);
     const vuelve = M.zapato.filter(x => !enMesa.has(x));
     for (let i = vuelve.length - 1; i > 0; i--) { const j = azarSeguro(i + 1); [vuelve[i], vuelve[j]] = [vuelve[j], vuelve[i]]; }
     M.zapato = [...enMesa, ...vuelve];
     M.i = enMesa.size;
     M.cuenta = 0;
     M.crupier.forEach((x, k) => { if (!(M.tapada && k === 1)) M.cuenta += hilo(x); });
-    M.manos.forEach(h => h.cartas.forEach(x => { M.cuenta += hilo(x); }));
+    todas(M).forEach(h => h.cartas.forEach(x => { M.cuenta += hilo(x); }));
   }
   const c = M.zapato[M.i++];
   if (visible) M.cuenta += hilo(c);
   return c;
 }
 
-function repartir(M, apuesta) {
+const nuevaMano = apuesta => ({ cartas: [], apuesta, estado: 'juega', dividida: false, doblada: false });
+// Puestos vistos por el jugador: 0 y 1 a su derecha (juegan antes), 2 el suyo, 3 y 4 a su izquierda.
+const PUESTOS = { 0: [], 2: [1, 3], 4: [0, 1, 3, 4] };
+
+// `lados`: apuestas laterales { pares, tres }. `otros`: cuántos jugadores más hay (0, 2 o 4).
+function repartir(M, apuesta, lados = {}, otros = 0) {
   if (M.fase !== 'apuesta' && M.fase !== 'fin') throw new Error('Hay una mano en juego');
-  if (!(apuesta > 0) || apuesta > M.saldo) throw new Error('Apuesta no válida');
+  const extra = (lados.pares || 0) + (lados.tres || 0);
+  if (!(apuesta > 0) || !(extra >= 0) || apuesta + extra > M.saldo) throw new Error('Apuesta no válida');
   M.saldo -= apuesta;
-  const mano = { cartas: [], apuesta, estado: 'juega', dividida: false, doblada: false };
+  const mano = nuevaMano(apuesta);
   M.manos = [mano]; M.crupier = []; M.activa = 0; M.seguro = 0; M.resultado = null;
-  mano.cartas.push(sacar(M));
+  M.mia = []; M.lados = {};
+  M.otros = PUESTOS[otros].map(asiento => ({ asiento, saldo: 1e9, activa: 0, listo: false,
+    manos: [nuevaMano(Math.min(M.R.max, M.R.min * [1, 1, 2, 3, 5][Math.floor(Math.random() * 5)]))] }));
+  const ronda = () => {
+    for (const p of M.otros) if (p.asiento < 2) p.manos[0].cartas.push(sacar(M));
+    mano.cartas.push(sacar(M));
+    for (const p of M.otros) if (p.asiento > 2) p.manos[0].cartas.push(sacar(M));
+  };
+  ronda();
   M.crupier.push(sacar(M));
-  mano.cartas.push(sacar(M));
+  ronda();
+  for (const k of ['pares', 'tres']) if (lados[k] > 0) { // se pagan antes de jugar la mano
+    const premio = k === 'pares' ? premioPares(...mano.cartas) : premioTres(...mano.cartas, M.crupier[0]);
+    const neto = premio ? lados[k] * premio[1] : -lados[k];
+    M.saldo += neto; M.lados[k] = { apuesta: lados[k], neto, nombre: premio ? premio[0] : '' };
+  }
   M.tapada = M.R.revisa;
   if (M.tapada) M.crupier.push(sacar(M, false));
   if (valor(M.crupier[0]) === 1) M.fase = 'seguro';
   else trasSeguro(M);
+}
+
+/* Apuestas laterales: pagos más habituales, por unidad apostada. */
+const LADOS = {
+  pares: [['Par perfecto', 25], ['Par del mismo color', 12], ['Par mixto', 6]],
+  tres: [['Trío del mismo palo', 100], ['Escalera de color', 40], ['Trío', 30], ['Escalera', 10], ['Color', 5]],
+};
+function premioPares(a, b) {
+  if (rango(a) !== rango(b)) return null;
+  const P = LADOS.pares, rojo = c => palo(c) === 1 || palo(c) === 2;
+  return palo(a) === palo(b) ? P[0] : rojo(a) === rojo(b) ? P[1] : P[2];
+}
+function premioTres(a, b, c) {
+  const P = LADOS.tres, r = [a, b, c].map(rango).sort((x, y) => x - y);
+  const color = palo(a) === palo(b) && palo(b) === palo(c), trio = r[0] === r[2];
+  const esc = (r[1] === r[0] + 1 && r[2] === r[1] + 1) || (r[0] === 0 && r[1] === 11 && r[2] === 12);
+  return trio ? (color ? P[0] : P[2]) : esc ? (color ? P[1] : P[3]) : color ? P[4] : null;
+}
+function ventajaLados(R) {
+  const n = R.mazos, N = 52 * n; let p = 0, t = 0;
+  for (let a = 0; a < 52; a++) for (let b = 0; b < 52; b++) {
+    const q = n / N * (n - (a === b)) / (N - 1); if (!q) continue;
+    p += q * (premioPares(a, b)?.[1] ?? -1);
+    for (let c = 0; c < 52; c++) t += q * (n - (c === a) - (c === b)) / (N - 2) * (premioTres(a, b, c)?.[1] ?? -1);
+  }
+  return { pares: -p, tres: -t };
 }
 
 function decidirSeguro(M, si) {
@@ -101,8 +149,32 @@ function trasSeguro(M) {
     destapar(M); liquidar(M); return;
   }
   if (esBJ(M.manos[0].cartas)) M.manos[0].estado = 'blackjack';
+  for (const p of M.otros) if (esBJ(p.manos[0].cartas)) { p.manos[0].estado = 'blackjack'; p.listo = true; }
+  if (M.otros.some(p => p.asiento < 2)) { M.fase = 'antes'; return; }
   M.fase = 'juego';
+  avanzar(M); trasMiTurno(M);
+}
+function trasMiTurno(M) {
+  if (M.fase === 'crupier' && M.otros.some(p => p.asiento > 2 && !p.listo)) M.fase = 'despues';
+}
+
+// Una jugada de los demás jugadores, que siguen la básica. Avanza de fase cuando terminan.
+function pasoOtros(M, T) {
+  const antes = M.fase === 'antes';
+  if (!antes && M.fase !== 'despues') return false;
+  const p = M.otros.find(x => !x.listo && (antes ? x.asiento < 2 : x.asiento > 2));
+  if (!p) {
+    M.fase = antes ? 'juego' : 'crupier';
+    if (antes) { avanzar(M); trasMiTurno(M); }
+    return false;
+  }
+  const mio = [M.manos, M.activa, M.saldo, M.fase];
+  M.mia = M.manos; M.manos = p.manos; M.activa = p.activa; M.saldo = p.saldo; M.fase = 'juego';
   avanzar(M);
+  if (M.fase === 'juego') mover(M, consejo(M, T).jugada);
+  p.listo = M.fase === 'crupier'; p.activa = M.activa; p.saldo = M.saldo;
+  [M.manos, M.activa, M.saldo, M.fase] = mio; M.mia = [];
+  return true;
 }
 
 function destapar(M) {
@@ -137,7 +209,8 @@ function puedeDoblar(R, { t, suave }) {
   return !suave && t <= 11 && t >= (R.doblar === '9-11' ? 9 : 10);
 }
 
-function accion(M, a) {
+function accion(M, a) { mover(M, a); trasMiTurno(M); }
+function mover(M, a) {
   if (!acciones(M).includes(a)) throw new Error('Acción no permitida: ' + a);
   const h = M.manos[M.activa];
   if (a === 'S') h.estado = 'plantada';
@@ -161,8 +234,8 @@ function accion(M, a) {
 function pasoCrupier(M) {
   if (M.fase !== 'crupier') return false;
   if (M.tapada) { destapar(M); return true; }
-  const vivas = M.manos.some(h => h.estado === 'plantada');
-  const bjs = M.manos.some(h => h.estado === 'blackjack');
+  const vivas = todas(M).some(h => h.estado === 'plantada');
+  const bjs = todas(M).some(h => h.estado === 'blackjack');
   const v = valor(M.crupier[0]);
   let pide = false;
   if (M.crupier.length === 1) pide = vivas || M.seguro > 0 || (bjs && (v === 1 || v === 10));
@@ -175,7 +248,7 @@ function pasoCrupier(M) {
 function liquidar(M) {
   const cBJ = esBJ(M.crupier), cT = total(M.crupier).t;
   let neto = 0;
-  const manos = M.manos.map(h => {
+  const pagar = h => {
     const A = h.apuesta, t = total(h.cartas).t, natural = !h.dividida && esBJ(h.cartas);
     let n, tipo;
     if (h.estado === 'rendida') { n = -A / 2; tipo = 'rendida'; }
@@ -186,9 +259,12 @@ function liquidar(M) {
     else if (cT > 21 || t > cT) { n = A; tipo = 'gana'; }
     else if (t === cT) { n = 0; tipo = 'empate'; }
     else { n = -A; tipo = 'pierde'; }
-    M.saldo += A + n; neto += n;
     return { neto: n, tipo };
-  });
+  };
+  const manos = M.manos.map(pagar);
+  manos.forEach((r, i) => { M.saldo += M.manos[i].apuesta + r.neto; neto += r.neto; });
+  for (const p of M.otros || []) p.res = p.manos.map(pagar);
+  for (const k in M.lados || {}) neto += M.lados[k].neto; // ya cobradas al repartir
   let seguro = 0;
   if (M.seguro) { seguro = cBJ ? 2 * M.seguro : -M.seguro; M.saldo += M.seguro + seguro; neto += seguro; }
   M.resultado = { manos, seguro, neto, crupierBJ: cBJ };
@@ -376,6 +452,6 @@ function visita(R, T, { saldo, base, manos, juego, sistema, cada }, azar = azarR
 
 const Motor = { REGLAS, MAX_MANOS, rango, palo, valor, hilo, total, esBJ, nuevaMesa, barajar, tocaBarajar,
   mazosRestantes, cuentaReal, repartir, decidirSeguro, acciones, accion, pasoCrupier, crearTabla, mejor,
-  consejo, evSeguro, ventajaCasa, visita, jugarMano, JUEGOS, SISTEMAS, azarRapido, azarSeguro };
+  consejo, LADOS, premioPares, premioTres, ventajaLados, pasoOtros, evSeguro, ventajaCasa, visita, jugarMano, JUEGOS, SISTEMAS, azarRapido, azarSeguro };
 if (typeof module !== 'undefined') module.exports = Motor; else raiz.Motor = Motor;
 })(typeof window !== 'undefined' ? window : globalThis);

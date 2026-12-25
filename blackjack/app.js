@@ -11,20 +11,24 @@ const num = (x, d = 1) => x.toLocaleString('es-CL', { minimumFractionDigits: d, 
 const up = v => (v === 1 ? 'as' : v);
 const espera = ms => new Promise(r => setTimeout(r, matchMedia('(prefers-reduced-motion:reduce)').matches ? ms / 3 : ms));
 
-const sesionNueva = saldo => ({ comprado: saldo, manos: 0, g: 0, e: 0, p: 0, bj: 0, apostado: 0, esperado: 0,
+const sesionNueva = saldo => ({ comprado: saldo, manos: 0, g: 0, e: 0, p: 0, bj: 0, apostado: 0, esperado: 0, lat: { ap: 0, neto: 0 },
   dec: 0, bien: 0, costo: 0, fallos: {}, linea: [0] });
-let E, T, ventaja, ocupado = false, vistas = new Set(), oculta = false, nota = '';
+let E, T, ventaja, vLados, ocupado = false, vistas = new Set(), oculta = false, nota = '';
 
 function cargar(previo) {
   let g = previo;
   if (!g?.mesa) try { g = JSON.parse(localStorage.getItem(LLAVE)); } catch { /* sin almacenamiento */ }
   E = g?.mesa ? g : { mesa: Mo.nuevaMesa(Mo.REGLAS, SALDO), ses: sesionNueva(SALDO), apuesta: 10000, ultima: 10000,
     cfg: { modo: 'practica', cuenta: 'no', sonido: 'si' } };
+  E.lados ??= { pares: 0, tres: 0 }; E.circulo ??= 'principal'; E.ses.lat ??= { ap: 0, neto: 0 };
+  E.cfg['otros-n'] ??= '2'; E.mesa.otros ??= []; E.mesa.lados ??= {};
   E.cfg.musica ??= 'si'; E.cfg.vol ??= 40;
   pintarMusica(); calcular();
 }
 function guardar() { try { localStorage.setItem(LLAVE, JSON.stringify(E)); } catch { /* sigue en memoria */ } }
-function calcular() { T = Mo.crearTabla(E.mesa.R); ventaja = Mo.ventajaCasa(E.mesa.R, T); }
+function calcular() { T = Mo.crearTabla(E.mesa.R); ventaja = Mo.ventajaCasa(E.mesa.R, T); vLados = Mo.ventajaLados(E.mesa.R); }
+const LADO = { pares: 'Pares perfectos', tres: '21+3' }, CORTO = { pares: 'Pares', tres: '21+3' }, TOPE_LADO = 100000;
+const enLados = () => E.lados.pares + E.lados.tres, enTotal = () => E.apuesta + enLados();
 window.claude?.hot?.snapshot?.(() => E);
 
 /* ---------- Sonido ---------- */
@@ -79,10 +83,11 @@ function dibujo(c) {
   return `<svg viewBox="0 0 100 140" fill="currentColor" role="img" aria-label="${r === 0 ? 'As' : k} de ${['picas', 'corazones', 'diamantes', 'tréboles'][s]}">${esq}<g transform="rotate(180 50 70)">${esq}</g>${centro}</svg>`;
 }
 
+const PASO = 0.13;
 function cartaHTML(c, tapada, orden) {
   const id = tapada ? 'x' + c : c, nueva = !vistas.has(id), gira = !tapada && vistas.has('x' + c);
   vistas.add(id);
-  const cl = nueva ? (gira ? ' vuelta' : ' nueva') : '', st = nueva && !gira ? ` style="animation-delay:${orden * 0.17}s"` : '';
+  const cl = nueva ? (gira ? ' vuelta' : ' nueva') : '', st = nueva && !gira ? ` style="animation-delay:${orden * PASO}s"` : '';
   if (tapada) return `<div class="carta dorso${cl}"${st} role="img" aria-label="Carta tapada"></div>`;
   return `<div class="carta ${Mo.palo(c) % 3 ? 'r' : 'n'}${cl}"${st}>${dibujo(c)}</div>`;
 }
@@ -90,6 +95,17 @@ function montonHTML(x) {
   const pila = []; let q = x;
   for (const [v, k] of [...FICHAS].reverse()) while (q >= v && pila.length < 9) { pila.push([v, k]); q -= v; }
   return `<div class="monton">${pila.map(([v, k], i) => `<div class="ficha" style="--k:${k};bottom:${i * 4}px">${corta(v)}</div>`).join('')}</div>`;
+}
+// Los tres círculos impresos frente al jugador: laterales a los costados y la apuesta principal al centro.
+function circulosHTML(principal, lados, apostando, res) {
+  const cir = (k, x, nombre, extra) => {
+    const dentro = `<span class="aro">${x ? montonHTML(x) : ''}</span>`, pie = `<span class="nom">${nombre}</span>`;
+    return apostando ? `<button class="cir ${k}" data-cir="${k}" aria-pressed="${E.circulo === k}" aria-label="${LADO[k] || 'Apuesta principal'}: ${plata(x)}">${dentro}${pie}</button>`
+      : `<div class="cir ${k}">${dentro}${extra || pie}</div>`;
+  };
+  const lado = k => { const r = E.mesa.lados[k], x = apostando ? lados[k] : r && r.neto > 0 ? r.apuesta : 0;
+    return cir(k, x, x && apostando ? plata(x) : CORTO[k], !apostando && r ? `<span class="nom ${r.neto > 0 ? 'si' : 'no'}">${signo(r.neto)}</span>` : ''); };
+  return `<div class="circulos">${lado('pares')}${cir('principal', principal, plata(principal))}${lado('tres')}${res || ''}</div>`;
 }
 const corta = v => (v >= 1000 ? v / 1000 + 'k' : v);
 const totalTxt = cartas => { const { t, suave } = Mo.total(cartas); return suave && t < 21 ? `${t - 10} o ${t}` : t; };
@@ -104,17 +120,29 @@ function pintarMesa() {
   document.querySelector('#zapato i').style.height = (1 - jug) * 100 + '%';
   document.querySelector('#zapato span').textContent = E.cfg.modo === 'practica' ? num(Mo.mazosRestantes(M)) + ' mazos' : 'Zapato';
 
+  // Orden real de reparto: puestos de la derecha, el propio, los de la izquierda y el crupier.
+  const n = M.otros.length, vuelta = n + 2, turno = a => (n ? a === 2 ? n / 2 : M.otros.findIndex(p => p.asiento === a) + (a > 2 ? 1 : 0) : 0);
+  $('pano').classList.toggle('dividido', M.manos.length > 1);
   const cr = M.crupier, visibles = M.tapada ? cr.slice(0, 1) : cr, inicio = M.manos.length === 1 && M.manos[0].cartas.length === 2;
-  $('crupier').innerHTML = cr.length ? `<div class="mano"><div class="cartas">${cr.map((c, i) => cartaHTML(c, M.tapada && i === 1, inicio && i < 2 ? 1 + 2 * i : 0)).join('')}</div>
+  $('crupier').innerHTML = cr.length ? `<div class="mano"><div class="cartas">${cr.map((c, i) => cartaHTML(c, M.tapada && i === 1, inicio && i < 2 ? vuelta * i + n + 1 : 0)).join('')}</div>
     <span class="tot">${Mo.esBJ(visibles) ? 'Blackjack' : 'Crupier ' + totalTxt(visibles)}</span></div>` : '';
   const pj = $('jugador'); pj.className = 'm' + M.manos.length;
-  if (!enJuego) pj.innerHTML = `<div class="mano"><div class="circulo">${montonHTML(E.apuesta)}<span>${plata(E.apuesta)}</span></div></div>`;
+  if (!enJuego) pj.innerHTML = `<div class="mano">${circulosHTML(E.apuesta, E.lados, !ocupado)}</div>`;
   else pj.innerHTML = M.manos.map((h, i) => {
     const act = M.fase === 'juego' && i === M.activa, r = fin && M.resultado.manos[i];
-    return `<div class="mano${act ? ' activa' : M.fase === 'juego' ? ' espera' : ''}"><div class="cartas">${h.cartas.map((c, j) => cartaHTML(c, false, inicio ? 2 * j : 0)).join('')}</div>
+    const res = r ? `<div class="res${r.neto > 0 ? ' g1' : ''}">${TIPOS[r.tipo]}${r.neto ? `<br>${signo(r.neto)}` : ''}</div>` : '';
+    return `<div class="mano${act ? ' activa' : M.fase === 'juego' ? ' espera' : ''}"><div class="cartas">${h.cartas.map((c, j) => cartaHTML(c, false, inicio ? vuelta * j + turno(2) : 0)).join('')}</div>
       <span class="tot">${!h.dividida && Mo.esBJ(h.cartas) ? 'Blackjack' : totalTxt(h.cartas)}</span>
-      <div class="circulo">${montonHTML(h.apuesta)}<span>${plata(h.apuesta)}</span></div>
-      ${r ? `<div class="res${r.neto > 0 ? ' g1' : ''}">${TIPOS[r.tipo]}${r.neto ? `<br>${signo(r.neto)}` : ''}</div>` : ''}</div>`;
+      ${M.manos.length === 1 ? circulosHTML(h.apuesta, {}, false, res) : `<div class="circulo">${montonHTML(h.apuesta)}<span>${plata(h.apuesta)}</span></div>${res}`}</div>`;
+  }).join('');
+  const conGente = +E.cfg['otros-n'] ? { 2: [1, 3], 4: [0, 1, 3, 4] }[E.cfg['otros-n']] : [];
+  $('otros').innerHTML = (enJuego ? M.otros : conGente.map(asiento => ({ asiento, manos: [] }))).map(p => {
+    const juega = !p.listo && (M.fase === 'antes' ? p.asiento < 2 : M.fase === 'despues' && p.asiento > 2) && p === M.otros.find(q => !q.listo && (M.fase === 'antes') === (q.asiento < 2));
+    const manos = p.manos.map((h, i) => { const r = fin && p.res?.[i];
+      return `<div class="mano"><div class="cartas">${h.cartas.map((c, j) => cartaHTML(c, false, inicio ? vuelta * j + turno(p.asiento) : 0)).join('')}</div>
+        <span class="tot${r ? (r.neto > 0 ? ' gano' : r.neto < 0 ? ' perdio' : '') : ''}">${r ? (r.neto > 0 ? 'Gana' : r.neto < 0 ? 'Pierde' : 'Empata') : !h.dividida && Mo.esBJ(h.cartas) ? 'BJ' : Mo.total(h.cartas).t}</span></div>`; }).join('');
+    const ap = p.manos.reduce((s, h) => s + h.apuesta, 0);
+    return `<div class="otro p${p.asiento}${juega ? ' activa' : ''}"><div class="manitos">${manos}</div><div class="aros"><i></i><b>${ap ? montonHTML(ap) : ''}</b><i></i></div></div>`;
   }).join('');
   pintarMandos(fin);
 }
@@ -130,21 +158,22 @@ function pintarMandos(fin) {
     const a = Mo.acciones(M);
     h = ['H', 'S', 'D', 'P', 'R'].filter(k => k !== 'R' || (R.rendir && R.revisa)).map(k => boton('a-' + k, NOM[k], k === 'H' || k === 'S' ? 'b1' : 'b2', !a.includes(k))).join('');
     if (prac) h += boton('consejo', 'Consejo');
-  } else if (M.fase === 'crupier' || ocupado) { aviso = nota || 'Juega el crupier.'; }
+  } else if (['antes', 'despues', 'crupier'].includes(M.fase) || ocupado) { aviso = nota || (M.fase === 'crupier' ? 'Juega el crupier.' : M.fase === 'despues' ? 'Juegan los demás.' : 'Juegan antes que tú los de la derecha.'); }
   else if (M.saldo < R.min) {
     aviso = `${nota} Te quedan ${plata(M.saldo)} y el mínimo es ${plata(R.min)}.`;
     h = boton('comprar', `Comprar ${plata(SALDO)} en fichas`, 'b1');
   } else {
-    const tope = Math.min(R.max, M.saldo), ok = E.apuesta >= R.min && E.apuesta <= tope;
-    h = FICHAS.slice(1).filter(([v]) => v <= R.max).map(([v, k]) => `<button class="ficha" data-v="${v}" style="--k:${k}" aria-label="Agregar ${plata(v)}"${E.apuesta + v > tope ? ' disabled' : ''}>${corta(v)}</button>`).join('')
-      + '<span class="salto"></span>' + boton('quitar', 'Quitar', 'b2', !E.apuesta) + boton('por2', 'Duplicar', 'b2', !E.apuesta || E.apuesta * 2 > tope)
-      + boton('repartir', E.apuesta ? `Repartir ${plata(E.apuesta)}` : 'Repartir', 'b1', !ok);
-    if (!nota) aviso = `Mesa de ${plata(R.min)} a ${plata(R.max)}. Pon tu apuesta.`;
+    const k = E.circulo, princ = k === 'principal', puesto = princ ? E.apuesta : E.lados[k];
+    const tope = Math.min(princ ? R.max : TOPE_LADO, M.saldo - enTotal() + puesto), ok = E.apuesta >= R.min && E.apuesta <= R.max && enTotal() <= M.saldo;
+    h = FICHAS.slice(1).filter(([v]) => v <= R.max).map(([v, k]) => `<button class="ficha" data-v="${v}" style="--k:${k}" aria-label="Agregar ${plata(v)}"${puesto + v > tope ? ' disabled' : ''}>${corta(v)}</button>`).join('')
+      + '<span class="salto"></span>' + boton('quitar', 'Quitar', 'b2', !puesto) + boton('por2', 'Duplicar', 'b2', !puesto || puesto * 2 > tope)
+      + boton('repartir', enTotal() ? `Repartir ${plata(enTotal())}` : 'Repartir', 'b1', !ok);
+    if (!nota) aviso = !princ ? `${LADO[k]}: paga hasta ${Mo.LADOS[k][0][1]} a 1. La casa se queda en promedio con ${num(vLados[k] * 100)} % de lo apostado aquí.` : enTotal() && !E.apuesta ? 'Falta la apuesta principal, en el círculo grande.' : `Mesa de ${plata(R.min)} a ${plata(R.max)}. Pon tu apuesta.`;
   }
   $('aviso').textContent = aviso; m.innerHTML = h;
   const neto = M.saldo + (fin || M.fase === 'apuesta' ? 0 : M.manos.reduce((s, x) => s + x.apuesta, 0) + M.seguro) - E.ses.comprado;
   $('pie').innerHTML = `<span>Saldo <b>${oculta ? '…' : plata(M.saldo)}</b></span><span>Sesión <b>${oculta ? '…' : signo(neto)}</b></span>`
-    + (E.cfg.cuenta === 'si' ? `<span>Cuenta <b>${M.cuenta > 0 ? '+' : ''}${num(M.cuenta, 0)}</b></span><span>Cuenta real <b>${num(Mo.cuentaReal(M))}</b></span>` : '');
+    + (E.cfg.cuenta === 'si' ? `<span>Cuenta <b>${M.cuenta > 0 ? '+' : ''}${num(M.cuenta, 0)}</b></span><span>Cuenta real <b>${num(Mo.cuentaReal(M))}</b></span>` : '') + '<a id="ir-guia" href="#guia">¿Primera vez?</a>';
 }
 
 /* ---------- Juego ---------- */
@@ -158,23 +187,36 @@ function anotar(clave, bien, costo) {
   s.costo += costo;
   const f = s.fallos[clave] ??= { n: 0, costo: 0 }; f.n++; f.costo += costo;
 }
+function limpiar() { const M = E.mesa; M.fase = 'apuesta'; M.manos = []; M.crupier = []; M.otros = []; M.lados = {}; }
 async function repartir() {
   const M = E.mesa; if (ocupado || !['apuesta', 'fin'].includes(M.fase) || M.saldo < M.R.min) return;
-  if (E.apuesta < M.R.min || E.apuesta > Math.min(M.R.max, M.saldo)) return;
+  if (E.apuesta < M.R.min || E.apuesta > M.R.max || enTotal() > M.saldo) return;
   nota = ''; vistas.clear();
   ocupado = true;
   if (Mo.tocaBarajar(M)) {
-    M.manos = []; M.crupier = []; M.fase = 'apuesta'; M.resultado = null; nota = 'Salió la carta de corte. Se baraja el zapato.';
+    limpiar(); M.resultado = null; nota = 'Salió la carta de corte. Se baraja el zapato.';
     Mo.barajar(M); pintarMesa(); await espera(1300);
   }
-  E.ultima = E.apuesta; Mo.repartir(M, E.apuesta); M.anotada = false;
+  E.ultima = E.apuesta; Mo.repartir(M, E.apuesta, E.lados, +E.cfg['otros-n']); M.anotada = false;
   E.ses.apostado += E.apuesta; E.ses.esperado -= ventaja * E.apuesta;
-  suena('carta'); nota = ''; seguir(true);
+  nota = '';
+  for (const k in M.lados) {
+    const l = M.lados[k]; s_lat(l);
+    E.ses.esperado -= vLados[k] * l.apuesta; E.ses.apostado += l.apuesta;
+    if (l.neto > 0) nota += `${LADO[k]}: ${l.nombre.toLowerCase()}, ganas ${plata(l.neto)}. `;
+  }
+  suena('carta'); seguir(true);
 }
+const s_lat = l => { E.ses.lat.ap += l.apuesta; E.ses.lat.neto += l.neto; };
 async function seguir(recien) {
   const M = E.mesa; guardar();
   ocupado = true; oculta = M.fase === 'fin'; pintarMesa();
-  if (recien) await espera(750);
+  if (recien) await espera((2 * (M.otros.length + 2)) * PASO * 1000 + 300);
+  while (M.fase === 'antes' || M.fase === 'despues') {
+    if (Mo.pasoOtros(M, T)) { suena('carta'); pintarMesa(); await espera(480); }
+  }
+  if (M.fase === 'juego') { ocupado = false; guardar(); return pintarMesa(); }
+  if (M.fase === 'crupier') pintarMesa();
   while (M.fase === 'crupier') {
     await espera(620);
     const n = M.crupier.length, tapada = M.tapada;
@@ -194,7 +236,8 @@ function cerrar() {
   s.linea.push(M.saldo - s.comprado); if (s.linea.length > 2000) s.linea = s.linea.filter((_, i) => i % 2 === 0);
   const seg = M.seguro ? ` Seguro: ${signo(r.seguro)}.` : '';
   nota = `${nota} ${r.neto > 0 ? 'Ganaste ' + plata(r.neto) : r.neto < 0 ? 'Perdiste ' + plata(-r.neto) : 'Quedas igual'} en la mano.${seg}`.trim();
-  E.apuesta = Math.min(E.ultima, M.R.max, M.saldo);
+  E.apuesta = Math.min(E.ultima, M.R.max, M.saldo); E.circulo = 'principal';
+  if (enTotal() > M.saldo) E.lados = { pares: 0, tres: 0 };
   suena('ficha');
 }
 function jugar(a) {
@@ -224,13 +267,19 @@ $('mandos').addEventListener('click', e => {
     return pintarMesa();
   }
   if (id === 'comprar') { M.saldo += SALDO; E.ses.comprado += SALDO; E.apuesta = Math.min(Math.max(E.ultima, M.R.min), M.R.max); }
-  else if (id === 'quitar') E.apuesta = 0;
-  else if (id === 'por2') E.apuesta *= 2;
-  else if (b.dataset.v) E.apuesta += +b.dataset.v;
+  else if (id === 'quitar') poner(() => 0);
+  else if (id === 'por2') poner(x => x * 2);
+  else if (b.dataset.v) poner(x => x + +b.dataset.v);
   // Al tocar la apuesta se recoge la mano anterior.
-  if (M.fase === 'fin') { M.fase = 'apuesta'; M.manos = []; M.crupier = []; }
+  if (M.fase === 'fin') limpiar();
   nota = ''; suena('ficha'); guardar(); pintarMesa();
   (id ? $(id) : document.querySelector(`[data-v="${b.dataset.v}"]`))?.focus();
+});
+function poner(f) { if (E.circulo === 'principal') E.apuesta = f(E.apuesta); else E.lados[E.circulo] = f(E.lados[E.circulo]); }
+$('jugador').addEventListener('click', e => {
+  const k = e.target.closest('[data-cir]')?.dataset.cir; if (!k || ocupado) return;
+  if (E.mesa.fase === 'fin') limpiar();
+  E.circulo = k; nota = ''; guardar(); pintarMesa(); document.querySelector(`[data-cir="${k}"]`).focus();
 });
 addEventListener('keydown', e => {
   if ($('v-mesa').hidden || e.ctrlKey || e.metaKey || e.altKey || e.repeat || e.target.closest('input,select,a')) return;
@@ -338,6 +387,7 @@ function pintarSesion() {
   const f = Object.entries(s.fallos).sort((a, b) => b[1].costo - a[1].costo).slice(0, 8);
   caja.innerHTML = `<div class="cifras"><div><b>${signo(neto)}</b>resultado</div><div><b>${num(s.manos, 0)}</b>manos: ${s.g} ganadas, ${s.e} empatadas, ${s.p} perdidas</div><div><b>${s.dec ? pct(s.bien / s.dec) : 'Sin datos'}</b>decisiones según la básica</div><div><b>${plata(s.costo)}</b>costo de tus errores</div></div>
     <p>Apostaste ${plata(s.apostado)} en total. Jugando la básica sin errores, lo esperable era ${signo(s.esperado)}; con tus errores, ${signo(s.esperado - s.costo)}. La diferencia con tu resultado es suerte: ${signo(neto - s.esperado + s.costo)}.</p>
+    ${s.lat.ap ? `<p>En apuestas laterales pusiste ${plata(s.lat.ap)} y tu resultado fue ${signo(s.lat.neto)}.</p>` : ''}
     <div class="graf" id="g-ses"></div>
     <h3>Jugadas que más te cuestan</h3>${f.length ? `<table><thead><tr><th>Mano</th><th>Hiciste</th><th>Básica</th><th>Veces</th><th>Costo</th></tr></thead><tbody>${f.map(([k, v]) => { const [d, a, b] = k.split('|');
       return `<tr><td>${d}</td><td>${NOM[a] ?? 'Tomar seguro'}</td><td>${NOM[b] ?? 'Sin seguro'}</td><td>${v.n}</td><td>${plata(v.costo)}</td></tr>`; }).join('')}</tbody></table>` : '<p>Ningún error hasta ahora.</p>'}
@@ -349,7 +399,7 @@ function pintarSesion() {
 $('ses').addEventListener('click', e => {
   if (e.target.id !== 'otra' || enMano()) return;
   if (!e.target.dataset.seguro) { e.target.dataset.seguro = 1; e.target.textContent = 'Toca otra vez para borrar la sesión'; return; }
-  E.mesa = Mo.nuevaMesa(E.mesa.R, SALDO); E.ses = sesionNueva(SALDO); E.apuesta = E.ultima = E.mesa.R.min; nota = ''; guardar(); pintarSesion();
+  E.mesa = Mo.nuevaMesa(E.mesa.R, SALDO); E.ses = sesionNueva(SALDO); E.apuesta = E.ultima = E.mesa.R.min; E.lados = { pares: 0, tres: 0 }; nota = ''; guardar(); pintarSesion();
 });
 const enMano = () => ocupado || !['apuesta', 'fin'].includes(E.mesa.fase);
 
@@ -377,13 +427,13 @@ function pintarReglas() {
   $('r-traba').textContent = no ? 'Termina la mano en curso para cambiar las reglas.' : 'Cambiar una regla baraja el zapato. Tu saldo se mantiene.';
   $('r-modelos').innerHTML = MODELOS.map(([n], i) => `<button class="b2" data-m="${i}"${no ? ' disabled' : ''}>${n}</button>`).join('');
   $('f-reglas').innerHTML = CAMPOS.map(([k, n, ops]) => `<label>${n}<select id="r-${k}"${no ? ' disabled' : ''}>${ops.map(([v, t], i) => `<option value="${i}"${R[k] === v ? ' selected' : ''}>${t}</option>`).join('')}</select></label>`).join('');
-  for (const k of ['modo', 'cuenta', 'sonido', 'musica', 'vol']) $(k).value = E.cfg[k];
+  for (const k of ['modo', 'otros-n', 'cuenta', 'sonido', 'musica', 'vol']) $(k).value = E.cfg[k];
 }
 function cambiarReglas(r) {
   if (enMano()) return;
   const R = { ...E.mesa.R, ...r };
   E.mesa = Mo.nuevaMesa(R, E.mesa.saldo); vistas.clear(); nota = '';
-  E.apuesta = E.ultima = Math.min(Math.max(E.apuesta, R.min), R.max, Math.max(E.mesa.saldo, 0));
+  E.apuesta = E.ultima = Math.min(Math.max(E.apuesta, R.min), R.max, Math.max(E.mesa.saldo, 0)); E.lados = { pares: 0, tres: 0 };
   $('sim-base').value = Math.min(Math.max(+$('sim-base').value, R.min), R.max);
   turno++; simulado = null; corridas = []; for (const i of ['sim-res', 'g-sim', 'sim-comp']) $(i).innerHTML = '';
   $('sim-ir').disabled = false; $('sim-ir').textContent = 'Simular mil visitas';
@@ -397,7 +447,11 @@ $('f-modo').addEventListener('change', e => { E.cfg[e.target.id] = e.target.valu
 $('vol').addEventListener('input', e => { E.cfg.vol = +e.target.value; pintarMusica(); });
 
 /* ---------- Navegación ---------- */
-const VISTAS = { mesa: pintarMesa, estrategia: pintarEstrategia, simulador: () => (simulado ? pintarSim() : simular()), sesion: pintarSesion, reglas: pintarReglas };
+function pintarGuia() {
+  $('g-lados').innerHTML = Object.keys(LADO).map(k => `<h4>${LADO[k]}</h4><p>${k === 'pares' ? 'Tus dos primeras cartas forman un par.' : 'Tus dos primeras cartas y la visible del crupier forman una jugada de póker.'} La casa se queda con ${num(vLados[k] * 100)} % en promedio, contra ${num(ventaja * 100, 2)} % de la apuesta principal.</p>
+    <table><tbody>${Mo.LADOS[k].map(([n, p]) => `<tr><td>${n}</td><td>${p} a 1</td></tr>`).join('')}</tbody></table>`).join('');
+}
+const VISTAS = { guia: pintarGuia, mesa: pintarMesa, estrategia: pintarEstrategia, simulador: () => (simulado ? pintarSim() : simular()), sesion: pintarSesion, reglas: pintarReglas };
 function ir() {
   const v = location.hash.slice(1), k = VISTAS[v] ? v : 'mesa';
   for (const x in VISTAS) $('v-' + x).hidden = x !== k;
@@ -410,6 +464,6 @@ addEventListener('resize', () => {
   if (innerWidth === ancho) return; ancho = innerWidth;
   if (!$('v-simulador').hidden) pintarSim(); if (!$('v-sesion').hidden) pintarSesion();
 });
-const empezar = previo => { cargar(previo); if (E.mesa.fase === 'crupier' || (E.mesa.fase === 'fin' && !E.mesa.anotada)) seguir(); ir(); };
+const empezar = previo => { cargar(previo); if (['antes', 'despues', 'crupier'].includes(E.mesa.fase) || (E.mesa.fase === 'fin' && !E.mesa.anotada)) seguir(); ir(); };
 if (window.claude?.hot?.ready) window.claude.hot.ready(empezar); else empezar(window.claude?.hot?.data);
 }

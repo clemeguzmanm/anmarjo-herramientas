@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Simulador de blackjack</title>
-<meta name="claude:search" content="Simulador de blackjack en español con mesa de casino: repartes, pides, doblas, divides y te rindes con fichas ficticias en pesos. Incluye tabla de estrategia básica según las reglas, práctica de conteo Hi-Lo, simulador de miles de visitas al casino y resumen de la sesión. Mesa de paño burdeos con cartas y fichas dibujadas. Tiene música de jazz de salón que se puede apagar. También: veintiuno, 21, casino.">
+<meta name="claude:search" content="Simulador de blackjack en español con mesa de casino: repartes, pides, doblas, divides y te rindes con fichas ficticias en pesos. Incluye tabla de estrategia básica según las reglas, práctica de conteo Hi-Lo, simulador de miles de visitas al casino y resumen de la sesión. Mesa semicircular de paño burdeos con otros jugadores y apuestas laterales de pares perfectos y 21+3. Trae una guía para la primera vez en un casino. Tiene música de jazz de salón que se puede apagar. También: veintiuno, 21, casino.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Marcellus+SC&display=swap">
 <link rel="stylesheet" href="estilo.css">
@@ -26,14 +26,18 @@
 
 <main id="v-mesa" class="vista">
   <section id="pano" aria-label="Mesa de juego">
+    <div id="tapete" aria-hidden="true"></div>
+    <div id="fichero" aria-hidden="true"></div>
     <div id="descarte" class="caja"><div class="pila"><i></i></div><span>Descarte</span></div>
     <div id="zapato" class="caja"><div class="pila"><i></i></div><span></span></div>
     <div id="crupier"></div>
-    <svg id="letras" viewBox="0 0 480 112" aria-hidden="true">
-      <path id="arco1" d="M10 26Q240 86 470 26" fill="none"/><path id="arco2" d="M20 62Q240 118 460 62" fill="none"/>
+    <svg id="letras" viewBox="0 0 480 138" aria-hidden="true">
+      <path id="arco1" d="M10 26Q240 86 470 26" fill="none"/><path id="arco2" d="M20 62Q240 118 460 62" fill="none"/><path id="arco3" d="M40 98Q240 148 440 98" fill="none"/>
       <text class="g"><textPath href="#arco1" startOffset="50%" id="t1"></textPath></text>
       <text class="c"><textPath href="#arco2" startOffset="50%" id="t2"></textPath></text>
+      <text class="s"><textPath href="#arco3" startOffset="50%">El seguro paga 2 a 1</textPath></text>
     </svg>
+    <div id="otros"></div>
     <div id="jugador"></div>
   </section>
   <section id="borde" aria-label="Controles">
@@ -41,6 +45,44 @@
     <div id="mandos"></div>
     <div id="pie"></div>
   </section>
+</main>
+
+<main id="v-guia" class="vista pag" hidden>
+  <h2>Tu primera vez en la mesa</h2>
+  <p>Juegas contra el crupier, no contra los demás. Gana quien se acerque más a 21 sin pasarse. Las figuras valen 10 y el as vale 1 u 11. As con carta de 10 en el reparto es blackjack y paga más.</p>
+  <div class="dos parejo">
+    <section><h3>Los círculos del paño</h3>
+      <p><b>El grande</b> es tu apuesta principal, obligatoria para recibir cartas.</p>
+      <p><b>Los dos pequeños</b> son apuestas laterales y puedes dejarlos vacíos. Se pagan con las primeras cartas, ganes o pierdas la mano. Algunos casinos usan otros nombres, otros pagos o ninguna.</p>
+      <div id="g-lados"></div>
+    </section>
+    <section><h3>Paso a paso</h3>
+      <ol>
+        <li>Mira el cartel de la mesa: dice el mínimo, el máximo y cuánto paga el blackjack.</li>
+        <li>Espera a que termine la mano y deja tus billetes sobre el paño. El crupier no los recibe en la mano. Te los cambia por fichas.</li>
+        <li>Pon las fichas en tu círculo antes de que se cierren las apuestas. Después no las toques.</li>
+        <li>El crupier reparte de su izquierda a su derecha. En esta pantalla, los jugadores de la derecha juegan antes que tú.</li>
+        <li>Cuando sea tu turno, muestra tu jugada con la mano. Las cámaras la registran, así que no basta con decirla.</li>
+        <li>Al irte, pide cambiar tus fichas por otras de más valor y cóbralas en la caja.</li>
+      </ol>
+    </section>
+    <section><h3>Señas con la mano</h3>
+      <dl>
+        <dt>Pedir</dt><dd>Toca el paño con un dedo junto a tus cartas.</dd>
+        <dt>Plantarse</dt><dd>Pasa la mano abierta sobre tus cartas, de lado a lado.</dd>
+        <dt>Doblar</dt><dd>Pon otra apuesta igual al lado de la primera y muestra un dedo.</dd>
+        <dt>Dividir</dt><dd>Pon otra apuesta igual al lado y separa dos dedos en V.</dd>
+        <dt>Rendirse</dt><dd>Dilo en voz alta. La seña cambia según el casino.</dd>
+      </dl>
+    </section>
+    <section><h3>Lo que conviene saber</h3>
+      <p>Si las cartas se reparten boca arriba, no las toques.</p>
+      <p>No uses el teléfono en la mesa.</p>
+      <p>Ante la duda, pregúntale al crupier. Explicar las reglas es parte de su trabajo.</p>
+      <p>Decide antes de entrar cuánto estás dispuesto a perder y no lleves más.</p>
+      <p><a class="b1 enlace" href="#mesa">Volver a la mesa</a></p>
+    </section>
+  </div>
 </main>
 
 <main id="v-estrategia" class="vista pag" hidden>
@@ -88,6 +130,7 @@
   <h2>Cómo quieres jugar</h2>
   <form id="f-modo" class="campos">
     <label>Ayuda en la mesa<select id="modo"><option value="practica">Práctica: consejo y corrección</option><option value="casino">Casino real: sin ayuda</option></select></label>
+    <label>Otros jugadores<select id="otros-n"><option value="0">Ninguno</option><option value="2">Dos</option><option value="4">Cuatro</option></select></label>
     <label>Cuenta Hi-Lo<select id="cuenta"><option value="no">Oculta</option><option value="si">A la vista</option></select></label>
     <label>Música<select id="musica"><option value="si">Activada</option><option value="no">Apagada</option></select></label>
     <label>Volumen de la música<input id="vol" type="range" min="5" max="100" step="5"></label>

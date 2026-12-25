@@ -93,3 +93,52 @@ test('el dinero cuadra y la ventaja simulada coincide con la calculada', () => {
     assert.ok(Math.abs(-neto / n / 10 - Mo.ventajaCasa(R, T)) < (r.mazos === 1 ? 0.012 : 0.006), JSON.stringify(r) + ' ' + -neto / n / 10 + ' ' + Mo.ventajaCasa(R, T));
   }
 });
+
+test('apuestas laterales: premios y ventaja conocida con 6 mazos', () => {
+  const c = (r, p) => p * 13 + r - 1;
+  assert.equal(Mo.premioPares(c(9, 1), c(9, 1) + 52)[1], 25);
+  assert.equal(Mo.premioPares(c(9, 1), c(9, 2))[1], 12);
+  assert.equal(Mo.premioPares(c(9, 1), c(9, 3))[1], 6);
+  assert.equal(Mo.premioPares(c(12, 1), c(13, 1)), null);
+  assert.equal(Mo.premioTres(c(1, 0), c(13, 0), c(12, 0))[1], 40);
+  assert.equal(Mo.premioTres(c(1, 0), c(2, 1), c(3, 2))[1], 10);
+  assert.equal(Mo.premioTres(c(13, 0), c(1, 1), c(2, 2)), null);
+  assert.equal(Mo.premioTres(c(5, 0), c(5, 1), c(5, 2))[1], 30);
+  assert.equal(Mo.premioTres(c(5, 0), c(9, 0), c(12, 0))[1], 5);
+  const v = Mo.ventajaLados(reglas({}));
+  assert.ok(Math.abs(v.pares - 0.0611) < 5e-4, v.pares);
+  // Conteo directo de combinaciones de 3 cartas en 312.
+  const C3 = n => n * (n - 1) * (n - 2) / 6, st = 52 * C3(6), tr = 13 * C3(24) - st, ec = 48 * 6 ** 3, es = 12 * 24 ** 3 - ec, co = 4 * C3(78) - st - ec;
+  const gana = st * 100 + ec * 40 + tr * 30 + es * 10 + co * 5, pierde = C3(312) - st - tr - ec - es - co;
+  assert.ok(Math.abs(v.tres - (pierde - gana) / C3(312)) < 1e-9, v.tres);
+});
+
+test('con otros jugadores: orden de reparto, cuentas y conteo correctos', () => {
+  for (const r of [{}, { mazos: 1, corte: 0.85 }, { revisa: false }]) {
+    const R = reglas(r), T = Mo.crearTabla(R), M = Mo.nuevaMesa(R, 1e9);
+    let neto = 0, limpio = null; // zapato barajado normalmente, con su carta quemada
+    for (let i = 0; i < 4000; i++) {
+      if (Mo.tocaBarajar(M)) Mo.barajar(M);
+      if (M.i === 1) limpio = M.zapato;
+      const antes = M.saldo, z = M.zapato, i0 = M.i, cabe = i0 + 12 < z.length;
+      Mo.repartir(M, 5000, { pares: 1000, tres: 1000 }, 4);
+      if (cabe) {
+        assert.equal(M.manos[0].cartas[0], z[i0 + 2]); assert.equal(M.crupier[0], z[i0 + 5]);
+      }
+      if (M.fase === 'seguro') Mo.decidirSeguro(M, false);
+      for (let k = 0; M.fase !== 'fin'; k++) {
+        assert.ok(k < 200);
+        if (M.fase === 'juego') Mo.accion(M, Mo.consejo(M, T).jugada);
+        else if (M.fase === 'crupier') Mo.pasoCrupier(M);
+        else Mo.pasoOtros(M, T);
+      }
+      const cartas = [M.crupier, ...M.manos.map(h => h.cartas), ...M.otros.flatMap(p => p.manos.map(h => h.cartas))].flat();
+      assert.equal(new Set(cartas).size, cartas.length);
+      assert.ok(M.otros.every(p => p.res.length === p.manos.length));
+      assert.equal(M.saldo - antes, M.resultado.neto);
+      if (M.zapato === limpio) assert.equal(M.cuenta, z.slice(1, M.i).reduce((s, c) => s + Mo.hilo(c), 0));
+      neto += M.resultado.neto;
+    }
+    assert.equal(M.saldo, 1e9 + neto);
+  }
+});
