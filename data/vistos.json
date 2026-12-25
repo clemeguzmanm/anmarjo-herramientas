@@ -279,6 +279,20 @@
   "visibilidad_monto": 1,
   "visita": null
  },
+ "1347775-2-LE26": {
+  "cierre": "2027-01-04T15:01:00",
+  "comuna": "Chillán",
+  "descripcion": "SERV ASEO UNIDAD DE FAMILIA SPE ÑUBLE VISITA A TERRENO OBLIGATORIA MARTES 29-12-2026, A LAS 12:00 HORAS, SEGUN BASES DE LICITACIÓN",
+  "monto": 17400000.0,
+  "nombre": "SERV ASEO UEFA ÑUBLE VISITA A TERRENO OBLIGATORIA",
+  "organismo": "SERVICIO NACIONAL DE PROTECCIÓN ESPECIALIZADA A LA NIÑEZ Y ADOLESCENCI",
+  "primera_vez": "2026-12-25",
+  "region": "Región del Ñuble",
+  "tipo": "LE",
+  "unidad": "ADMINISTRACIÓN DIRECTA REGIÓN DEL ÑUBLE",
+  "visibilidad_monto": 1,
+  "visita": null
+ },
  "1493-48-LR26": {
   "cierre": "2026-12-28T15:30:00",
   "comuna": "San Nicolás",
@@ -935,6 +949,34 @@
   "tipo": "LE",
   "unidad": "DIRECCIÓN DE OBRAS MUNICIPALES",
   "visibilidad_monto": 1,
+  "visita": null
+ },
+ "5615-58-LP26": {
+  "cierre": "2027-01-04T15:30:00",
+  "comuna": "",
+  "descripcion": "CONSTRUCCIÓN CENTRO INFANTOJUVENIL DE NEURODIVERGENCIA, EL CARMEN, SEGÚN BASES ADMINISTRATIVAS ESPECIALES, ESPECIFICACIONES TECNICAS, PLANIMETRIA Y DEMAS ANTECEDENTES QUE FORMEN PARTE DEL PRESENTE PROCESO DE LICITACION",
+  "monto": null,
+  "nombre": "CONSTRUCCIÓN CENTRO TEA EL CARMEN",
+  "organismo": "Ilustre Municipalidad de El Carmen",
+  "primera_vez": "2026-12-25",
+  "region": "Región del Ñuble",
+  "tipo": "LP",
+  "unidad": "Ilustre Municipalidad de El Carmen",
+  "visibilidad_monto": 0,
+  "visita": null
+ },
+ "5615-59-LP26": {
+  "cierre": "2027-01-04T15:30:00",
+  "comuna": "",
+  "descripcion": "NORMALIZACIÓN Y MEJORAMIENTO GIMNASIO MUNICIPAL DE EL CARMEN, SEGUN BASES ADMINISTRATIVAS ESPECIALES, ESPECIFICACIONES TECNICAS, PLANIMETRIA Y DEMAS ANTECEDENTES QUE FORMEN PARTE DEL PRESENTE PROCESO DE LICITACION",
+  "monto": null,
+  "nombre": "NORMALIZACIÓN Y MEJORAMIENTO GIMNASIO MUNICIPAL",
+  "organismo": "Ilustre Municipalidad de El Carmen",
+  "primera_vez": "2026-12-25",
+  "region": "Región del Ñuble",
+  "tipo": "LP",
+  "unidad": "Ilustre Municipalidad de El Carmen",
+  "visibilidad_monto": 0,
   "visita": null
  }
 }

@@ -119,6 +119,10 @@
   "organismo": "DIRECCION SERVICIO DE SALUD TALCAHUANO",
   "region": "Región del Biobío "
  },
+ "1057962": {
+  "organismo": "SERVICIO DE SALUD CONCEPCION",
+  "region": "Región del Biobío "
+ },
  "1057969": {
   "organismo": "SERVICIO DE SALUD METROPOLITANO NORTE",
   "region": "Región Metropolitana de Santiago"
@@ -427,6 +431,10 @@
   "organismo": "SERVICIO NACIONAL DE REINSERCION SOCIAL JUVENIL",
   "region": "Región de Antofagasta "
  },
+ "1347775": {
+  "organismo": "SERVICIO NACIONAL DE PROTECCIÓN ESPECIALIZADA A LA NIÑEZ Y ADOLESCENCI",
+  "region": "Región del Ñuble"
+ },
  "1350296": {
   "organismo": "HOSPITAL DE ALTO HOSPICIO",
   "region": "Región de Tarapacá  "
@@ -507,6 +515,10 @@
   "organismo": "SERVICIO NACIONAL DE REINSERCION SOCIAL JUVENIL",
   "region": "Región de Los Ríos"
  },
+ "1430396": {
+  "organismo": "CORPORACIÓN CULTURAL DE ÑUÑOA",
+  "region": "Región Metropolitana de Santiago"
+ },
  "1430525": {
   "organismo": "DELEGACIÓN PRESIDENCIAL PROVINCIAL DE OSORNO",
   "region": "Región de los Lagos "
@@ -521,6 +533,10 @@
  },
  "1437": {
   "organismo": "I MUNICIPALIDAD DE LLANQUIHUE",
+  "region": "Región de los Lagos "
+ },
+ "1448821": {
+  "organismo": "I MUNICIPALIDAD DE CHAITEN",
   "region": "Región de los Lagos "
  },
  "1450": {
@@ -686,6 +702,10 @@
  "1696": {
   "organismo": "CORP ADMINISTRATIVA DEL PODER JUDICIAL",
   "region": "Región de Arica y Parinacota"
+ },
+ "1699": {
+  "organismo": "CORP ADMINISTRATIVA DEL PODER JUDICIAL",
+  "region": "Región del Libertador General Bernardo O´Higgins"
  },
  "1705": {
   "organismo": "HOSPITAL ADRIANA COUSINO DE QUINTERO",
@@ -886,6 +906,14 @@
  "2296": {
   "organismo": "I MUNICIPALIDAD DE CONCHALI",
   "region": "Región Metropolitana de Santiago"
+ },
+ "2298": {
+  "organismo": "ILUSTRE MUNICIPALIDAD DE MOLINA ",
+  "region": "Región del Maule "
+ },
+ "2306": {
+  "organismo": "I MUNICIPALIDAD DE OSORNO",
+  "region": "Región de los Lagos "
  },
  "2308": {
   "organismo": "I MUNICIPALIDAD DE OSORNO",
@@ -1311,6 +1339,10 @@
   "organismo": "POLICIA DE INVESTIGACIONES DE CHILE",
   "region": "Región Metropolitana de Santiago"
  },
+ "2994": {
+  "organismo": "I MUNICIPALIDAD DE QUEILEN",
+  "region": "Región de los Lagos "
+ },
  "2997": {
   "organismo": "I MUNICIPALIDAD DE MONTEPATRIA",
   "region": "Región de Coquimbo "
@@ -1330,6 +1362,10 @@
  "3046": {
   "organismo": "FUERZA AEREA DE CHILE COMANDO LOGISTICO",
   "region": "Región de los Lagos "
+ },
+ "3047": {
+  "organismo": "DIRECCION DE ABASTECIMIENTO DE LA ARMADA",
+  "region": "Región de Valparaíso "
  },
  "3069": {
   "organismo": "DIRECCION DE ABASTECIMIENTO DE LA ARMADA",
@@ -1358,6 +1394,10 @@
  "3151": {
   "organismo": "I MUNICIPALIDAD DE LONCOCHE",
   "region": "Región de la Araucanía "
+ },
+ "3156": {
+  "organismo": "DIRECCION DE ABASTECIMIENTO DE LA ARMADA",
+  "region": "Región del Biobío "
  },
  "3159": {
   "organismo": "DIRECCION DE ABASTECIMIENTO DE LA ARMADA",
@@ -1481,6 +1521,10 @@
  },
  "3516": {
   "organismo": "I MUNICIPALIDAD DE CARAHUE",
+  "region": "Región de la Araucanía "
+ },
+ "3518": {
+  "organismo": "MUNICIPALIDAD DE TRAIGUEN",
   "region": "Región de la Araucanía "
  },
  "3519": {
@@ -2095,6 +2139,10 @@
   "organismo": "I. MUNICIPALIDAD DE QUILPUE",
   "region": "Región de Valparaíso "
  },
+ "4414": {
+  "organismo": "I MUNICIPALIDAD DE ARAUCO",
+  "region": "Región del Biobío "
+ },
  "4454": {
   "organismo": "I MUNICIPALIDAD DE HUALQUI",
   "region": "Región del Biobío "
@@ -2371,6 +2419,10 @@
   "organismo": "INSTITUTO DE PREVISION SOCIAL",
   "region": "Región del Biobío "
  },
+ "5502": {
+  "organismo": "I MUNICIPALIDAD DE HUALQUI",
+  "region": "Región del Biobío "
+ },
  "550908": {
   "organismo": "MINISTERIO DE BIENES NACIONALES",
   "region": "Región Metropolitana de Santiago"
@@ -2422,6 +2474,10 @@
  "5596": {
   "organismo": "MINISTERIO DE OBRAS PUBLICAS DIREC CION GRAL DE OO PP DCYF",
   "region": "Región de Arica y Parinacota"
+ },
+ "5615": {
+  "organismo": "Ilustre Municipalidad de El Carmen",
+  "region": "Región del Ñuble"
  },
  "564162": {
   "organismo": "UNIVERSIDAD DE SANTIAGO DE CHILE",
@@ -2567,6 +2623,10 @@
   "organismo": "SERVICIO DE VIVIENDA Y URBANIZACION VII REGION",
   "region": "Región del Maule "
  },
+ "654": {
+  "organismo": "SERVICIO DE VIVIENDA Y URBANIZACION REGIÓN DEL BIO BIO",
+  "region": "Región del Biobío "
+ },
  "657": {
   "organismo": "SERVICIO DE VIVIENDA Y URBANIZACION XI REGION",
   "region": "Región Aysén del General Carlos Ibáñez del Campo"
@@ -2658,6 +2718,10 @@
  "733913": {
   "organismo": "I MUNICIPALIDAD DE EL MONTE",
   "region": "Región Metropolitana de Santiago"
+ },
+ "736812": {
+  "organismo": "I MUNICIPALIDAD DE CURACAUTIN",
+  "region": "Región de la Araucanía "
  },
  "739": {
   "organismo": "INSTITUTO DE DESARROLLO AGROPECUARIO",
