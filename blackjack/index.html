@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Simulador de blackjack</title>
+<meta name="claude:search" content="Simulador de blackjack en español con mesa de casino: repartes, pides, doblas, divides y te rindes con fichas ficticias en pesos. Incluye tabla de estrategia básica según las reglas, práctica de conteo Hi-Lo, simulador de miles de visitas al casino y resumen de la sesión. Mesa de paño burdeos con cartas y fichas dibujadas. También: veintiuno, 21, casino.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Marcellus+SC&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="s0" viewBox="0 0 20 20"><path d="M10 1C8 5 2 8 2 12.5a3.8 3.8 0 0 0 7 2C8.9 17 8 18 6.500 19h7c-1.500-1-2.400-2-2.500-4.500a3.800 3.800 0 0 0 7-2C18 8 12 5 10 1z"/></symbol>
+  <symbol id="s1" viewBox="0 0 20 20"><path d="M10 18.500C8 15 1.500 11.500 1.500 6.600A4.300 4.300 0 0 1 10 5a4.300 4.300 0 0 1 8.500 1.600C18.500 11.500 12 15 10 18.500z"/></symbol>
+  <symbol id="s2" viewBox="0 0 20 20"><path d="M10 1c2 3.500 4.500 6.500 7 9-2.500 2.500-5 5.500-7 9-2-3.500-4.500-6.500-7-9 2.500-2.500 5-5.500 7-9z"/></symbol>
+  <symbol id="s3" viewBox="0 0 20 20"><path d="M10 1a4.100 4.100 0 0 0-3.300 6.600A4.100 4.100 0 1 0 9 14.600C8.900 17 8 18 6.500 19h7c-1.500-1-2.400-2-2.500-4.400a4.100 4.100 0 1 0 2.300-7A4.100 4.100 0 0 0 10 1z"/></symbol>
+</defs></svg>
+
+<header>
+  <h1>Simulador de blackjack</h1>
+  <nav aria-label="Secciones">
+    <a href="#mesa">Mesa</a><a href="#estrategia">Estrategia</a><a href="#simulador">Simulador</a><a href="#sesion">Sesión</a><a href="#reglas">Reglas</a>
+  </nav>
+</header>
+
+<main id="v-mesa" class="vista">
+  <section id="pano" aria-label="Mesa de juego">
+    <div id="descarte" class="caja"><div class="pila"><i></i></div><span>Descarte</span></div>
+    <div id="zapato" class="caja"><div class="pila"><i></i></div><span></span></div>
+    <div id="crupier"></div>
+    <svg id="letras" viewBox="0 0 480 112" aria-hidden="true">
+      <path id="arco1" d="M10 26Q240 86 470 26" fill="none"/><path id="arco2" d="M20 62Q240 118 460 62" fill="none"/>
+      <text class="g"><textPath href="#arco1" startOffset="50%" id="t1"></textPath></text>
+      <text class="c"><textPath href="#arco2" startOffset="50%" id="t2"></textPath></text>
+    </svg>
+    <div id="jugador"></div>
+  </section>
+  <section id="borde" aria-label="Controles">
+    <p id="aviso" role="status"></p>
+    <div id="mandos"></div>
+    <div id="pie"></div>
+  </section>
+</main>
+
+<main id="v-estrategia" class="vista pag" hidden>
+  <h2>Estrategia básica para esta mesa</h2>
+  <p id="e-intro"></p>
+  <div class="dos">
+    <div id="tarjeta"></div>
+    <div><div id="detalle" aria-live="polite"></div>
+      <h3>Conteo Hi-Lo</h3>
+      <p>Suma 1 por cada 2 a 6 que veas, resta 1 por cada 10, figura o as. Los 7, 8 y 9 no cambian la cuenta.</p>
+      <p>Divide la cuenta por los mazos que quedan: esa es la cuenta real. Desde +2 la ventaja empieza a pasar a tu lado y conviene apostar más. Desde +3 también conviene el seguro.</p>
+      <p>Contar mentalmente es legal en muchos lugares, pero el casino puede pedirte que dejes de jugar.</p>
+    </div>
+  </div>
+</main>
+
+<main id="v-simulador" class="vista pag" hidden>
+  <h2>Mil visitas al casino</h2>
+  <p>Elige cómo jugarías y con cuánto. El simulador juega mil visitas completas con las reglas de tu mesa y muestra cómo termina tu saldo.</p>
+  <form id="f-sim" class="campos">
+    <label>Juego de cartas<select id="sim-juego"><option value="basica">Estrategia básica</option><option value="crupier">Imitar al crupier</option><option value="miedo">Nunca arriesgar pasarse</option></select></label>
+    <label>Sistema de apuestas<select id="sim-sistema"><option value="fija">Apuesta fija</option><option value="martingala">Martingala: doblar al perder</option><option value="paroli">Paroli: doblar al ganar</option><option value="hilo">Conteo Hi-Lo, de 1 a 8</option></select></label>
+    <label>Dinero por visita<input id="sim-saldo" type="number" inputmode="numeric" min="1000" step="1000" value="200000"></label>
+    <label>Apuesta base<input id="sim-base" type="number" inputmode="numeric" min="1000" step="1000" value="5000"></label>
+    <label>Duración<select id="sim-manos"><option value="100">100 manos, cerca de 1,5 horas</option><option value="200" selected>200 manos, cerca de 3 horas</option><option value="400">400 manos, cerca de 6 horas</option><option value="1000">1.000 manos, varias visitas</option></select></label>
+    <button class="b1" id="sim-ir">Simular mil visitas</button>
+  </form>
+  <div id="sim-res" aria-live="polite"></div>
+  <div id="g-sim" class="graf"></div>
+  <div id="sim-comp"></div>
+</main>
+
+<main id="v-sesion" class="vista pag" hidden>
+  <h2>Mi sesión</h2>
+  <div id="ses"></div>
+</main>
+
+<main id="v-reglas" class="vista pag" hidden>
+  <h2>Reglas de la mesa</h2>
+  <p>Cópialas del cartel de la mesa a la que vas a ir. La estrategia y el simulador se recalculan con cada cambio.</p>
+  <p id="r-ventaja" class="grande"></p>
+  <p id="r-traba"></p>
+  <div id="r-modelos" class="fila"></div>
+  <form id="f-reglas" class="campos"></form>
+  <h2>Cómo quieres jugar</h2>
+  <form id="f-modo" class="campos">
+    <label>Ayuda en la mesa<select id="modo"><option value="practica">Práctica: consejo y corrección</option><option value="casino">Casino real: sin ayuda</option></select></label>
+    <label>Cuenta Hi-Lo<select id="cuenta"><option value="no">Oculta</option><option value="si">A la vista</option></select></label>
+    <label>Sonido<select id="sonido"><option value="si">Activado</option><option value="no">Silenciado</option></select></label>
+  </form>
+</main>
+
+<script src="motor.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

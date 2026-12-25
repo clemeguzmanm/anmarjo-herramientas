@@ -26,3 +26,11 @@ Las compras ágiles no vienen en la API pública: se siguen revisando en el busc
 **Ticket de la API:** se guarda como secreto del repositorio llamado `MP_TICKET` (Settings → Secrets and variables → Actions). Nunca va en el código.
 
 **Correrlo a mano:** pestaña *Actions* → *Monitor Mercado Público* → *Run workflow*.
+
+## Simulador de blackjack
+
+En `blackjack/`, independiente de las demás herramientas. Es una página sin dependencias: se abre `blackjack/index.html` en el navegador. Usa dinero ficticio.
+
+- `motor.js`: reglas, zapato, estrategia básica calculada y simulación.
+- `app.js`, `estilo.css`: mesa, tabla de estrategia, simulador, sesión y reglas.
+- Pruebas: `node --test blackjack/motor.test.js`
