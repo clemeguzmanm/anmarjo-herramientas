@@ -93,3 +93,8 @@ th,td{text-align:right;padding:9px 8px;border-bottom:1px solid #8a3a50}td{white-
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .mano:has(.res) .circulo{visibility:hidden}
 @media(max-width:380px){nav a{padding:9px 3px;font-size:15px}#mandos .b1,#mandos .b2{padding:0 10px}#pano{min-height:310px}}
+#b-musica{display:flex;align-items:center;gap:7px;min-height:44px;padding:0 6px;border:0;background:none;color:var(--crema);order:3}
+#b-musica[aria-pressed=true]{color:#fff}#b-musica[aria-pressed=true] .tacha{display:none}
+header nav{margin-left:auto}
+input[type=range]{padding:0;border:0;background:none;accent-color:var(--crema)}
+@media(max-width:600px){header{padding-top:0}#b-musica{order:1}header h1{order:0}header nav{order:2;margin:0}}

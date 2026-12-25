@@ -33,4 +33,5 @@ En `blackjack/`, independiente de las demás herramientas. Es una página sin de
 
 - `motor.js`: reglas, zapato, estrategia básica calculada y simulación.
 - `app.js`, `estilo.css`: mesa, tabla de estrategia, simulador, sesión y reglas.
+- `musica.js`: música de ambiente generada en el navegador, sin grabaciones.
 - Pruebas: `node --test blackjack/motor.test.js`

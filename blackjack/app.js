@@ -20,7 +20,8 @@ function cargar(previo) {
   if (!g?.mesa) try { g = JSON.parse(localStorage.getItem(LLAVE)); } catch { /* sin almacenamiento */ }
   E = g?.mesa ? g : { mesa: Mo.nuevaMesa(Mo.REGLAS, SALDO), ses: sesionNueva(SALDO), apuesta: 10000, ultima: 10000,
     cfg: { modo: 'practica', cuenta: 'no', sonido: 'si' } };
-  calcular();
+  E.cfg.musica ??= 'si'; E.cfg.vol ??= 40;
+  pintarMusica(); calcular();
 }
 function guardar() { try { localStorage.setItem(LLAVE, JSON.stringify(E)); } catch { /* sigue en memoria */ } }
 function calcular() { T = Mo.crearTabla(E.mesa.R); ventaja = Mo.ventajaCasa(E.mesa.R, T); }
@@ -40,6 +41,21 @@ function suena(tipo) {
     s.buffer = b; s.connect(f).connect(v).connect(audio.destination); s.start();
   } catch { /* sin sonido */ }
 }
+
+function pintarMusica() {
+  $('b-musica').setAttribute('aria-pressed', E.cfg.musica === 'si');
+  window.Musica.volumen((E.cfg.vol / 100) ** 1.5);
+}
+$('b-musica').addEventListener('click', () => {
+  // Si aún no ha empezado a sonar, el primer toque la inicia.
+  E.cfg.musica = E.cfg.musica === 'si' && window.Musica.estado() ? 'no' : 'si';
+  $('musica').value = E.cfg.musica; pintarMusica(); window.Musica.activar(E.cfg.musica === 'si'); guardar();
+});
+// Empieza con el primer toque o tecla, salvo que ese toque sea para apagarla.
+for (const ev of ['click', 'keydown']) addEventListener(ev, function primero(e) {
+  if (!E || e.target.closest?.('#b-musica')) return;
+  window.Musica.activar(E.cfg.musica === 'si'); removeEventListener(ev, primero);
+});
 
 /* ---------- Dibujo de la mesa ---------- */
 const X = [32, 50, 68], PIPS = {
@@ -361,7 +377,7 @@ function pintarReglas() {
   $('r-traba').textContent = no ? 'Termina la mano en curso para cambiar las reglas.' : 'Cambiar una regla baraja el zapato. Tu saldo se mantiene.';
   $('r-modelos').innerHTML = MODELOS.map(([n], i) => `<button class="b2" data-m="${i}"${no ? ' disabled' : ''}>${n}</button>`).join('');
   $('f-reglas').innerHTML = CAMPOS.map(([k, n, ops]) => `<label>${n}<select id="r-${k}"${no ? ' disabled' : ''}>${ops.map(([v, t], i) => `<option value="${i}"${R[k] === v ? ' selected' : ''}>${t}</option>`).join('')}</select></label>`).join('');
-  for (const k of ['modo', 'cuenta', 'sonido']) $(k).value = E.cfg[k];
+  for (const k of ['modo', 'cuenta', 'sonido', 'musica', 'vol']) $(k).value = E.cfg[k];
 }
 function cambiarReglas(r) {
   if (enMano()) return;
@@ -377,7 +393,8 @@ $('f-reglas').addEventListener('change', e => {
   const id = e.target.id, [k, , ops] = CAMPOS.find(c => 'r-' + c[0] === id); cambiarReglas({ [k]: ops[e.target.value][0] }); $(id).focus();
 });
 $('r-modelos').addEventListener('click', e => { const i = e.target.dataset.m; if (i) cambiarReglas(MODELOS[i][1]); });
-$('f-modo').addEventListener('change', e => { E.cfg[e.target.id] = e.target.value; nota = ''; guardar(); });
+$('f-modo').addEventListener('change', e => { E.cfg[e.target.id] = e.target.value; nota = ''; guardar(); pintarMusica(); if (e.target.id === 'musica') window.Musica.activar(e.target.value === 'si'); });
+$('vol').addEventListener('input', e => { E.cfg.vol = +e.target.value; pintarMusica(); });
 
 /* ---------- Navegación ---------- */
 const VISTAS = { mesa: pintarMesa, estrategia: pintarEstrategia, simulador: () => (simulado ? pintarSim() : simular()), sesion: pintarSesion, reglas: pintarReglas };
