@@ -1451,6 +1451,10 @@
   "organismo": "MINISTERIO DE OBRAS PUBLICAS DIREC CION GRAL DE OO PP DCYF",
   "region": "Región Metropolitana de Santiago"
  },
+ "3316": {
+  "organismo": "DIRECCION DE LOGISTICA DE CARABINEROS",
+  "region": "Región Metropolitana de Santiago"
+ },
  "3333": {
   "organismo": "I MUNICIPALIDAD DE OLMUE",
   "region": "Región de Valparaíso "
@@ -2818,6 +2822,10 @@
  "834259": {
   "organismo": "I MUNICIPALIDAD DE TENO",
   "region": "Región del Maule "
+ },
+ "835727": {
+  "organismo": "Ilustre Municipalidad de General Lagos",
+  "region": "Región de Arica y Parinacota"
  },
  "837": {
   "organismo": "SERVICIO MEDICO LEGAL",
