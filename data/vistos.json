@@ -13,6 +13,20 @@
   "visibilidad_monto": 1,
   "visita": null
  },
+ "1030177-17-LE26": {
+  "cierre": "2027-01-08T15:00:00",
+  "comuna": "Quillón",
+  "descripcion": "Se requiere contratar el servicio de arriendo de una excavadora, con el objeto de ejecutar trabajos preventivos y correctivos destinados a la limpieza, despeje, mantención y mejoramiento de canales, cauces naturales, sistemas de evacuación de aguas lluvias y otros trabajos que sean necesarios para atender los requerimientos municipales.\r\nEl servicio tiene como finalidad contribuir a la prevención de anegamientos e inundaciones, facilitar el escurrimiento de las aguas lluvias, mantener en condiciones adecuadas los sistemas de drenaje de la comuna y dar respuesta oportuna a las necesidades de in",
+  "monto": 19000000.0,
+  "nombre": "Servicio de Arriendo de Excavadora",
+  "organismo": "ILUSTRE MUNICIPALIDAD DE QUILLON",
+  "primera_vez": "2026-12-29",
+  "region": "Región del Ñuble",
+  "tipo": "LE",
+  "unidad": "ADMINISTRACIÓN MUNICIPAL",
+  "visibilidad_monto": 1,
+  "visita": null
+ },
  "1036569-20-LP26": {
   "cierre": "2026-12-28T15:01:00",
   "comuna": "Chillán",
@@ -262,6 +276,20 @@
   "region": "Región del Ñuble",
   "tipo": "LE",
   "unidad": "OFICINA DE TURISMO Y CULTURA",
+  "visibilidad_monto": 1,
+  "visita": null
+ },
+ "1233616-75-LE26": {
+  "cierre": "2027-01-12T13:00:00",
+  "comuna": "",
+  "descripcion": "El Servicio Local de Educación Pública Punilla Cordillera requiere contratar el servicio de normalización de instalaciones de gas y la actualización de la certificación Sello Verde en los establecimientos educacionales bajo su administración.\r\n\r\nEl objeto de esta contratación es garantizar el cumplimiento normativo vigente y la operación segura de las instalaciones interiores de gas, mediante:\r\n\r\n•\tLa ejecución de inspecciones diagnósticas para determinar el estado de las instalaciones de gas, según lo establecido en la Resolución Exenta N°5998 de SEC y normativa complementaria.\r\n•\tLa realizac",
+  "monto": 20000000.0,
+  "nombre": "SERV NORMALIZACIÓN INST DE GAS Y SELLO VERDE",
+  "organismo": "Servicio Local de Educación Pública Punilla Cordillera",
+  "primera_vez": "2026-12-29",
+  "region": "Región del Ñuble",
+  "tipo": "LE",
+  "unidad": "Servicio Local de Educación Pública Punilla Cordil",
   "visibilidad_monto": 1,
   "visita": null
  },
@@ -903,6 +931,20 @@
   "nombre": "Abastos Agua Potable Las Vegas II - El Ciruelito",
   "organismo": "I MUNICIPALIDAD DE PINTO",
   "primera_vez": "2026-12-23",
+  "region": "Región del Ñuble",
+  "tipo": "LP",
+  "unidad": "SECPLAN",
+  "visibilidad_monto": 0,
+  "visita": null
+ },
+ "4575-24-LP26": {
+  "cierre": "2027-01-29T12:00:00",
+  "comuna": "Pinto",
+  "descripcion": "Dotar de agua potable a 13 familias de los sectores La Montaña y Los Pedernales.",
+  "monto": null,
+  "nombre": "POZOS DE AGUA POTABLE LA MONTAÑA-LOS PEDERNALES",
+  "organismo": "I MUNICIPALIDAD DE PINTO",
+  "primera_vez": "2026-12-29",
   "region": "Región del Ñuble",
   "tipo": "LP",
   "unidad": "SECPLAN",
