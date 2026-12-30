@@ -71,6 +71,10 @@
   "organismo": "SERVICIO DE SALUD BIO BIO HOSPITAL DE LAJA",
   "region": "Región del Biobío "
  },
+ "1057429": {
+  "organismo": "SERVICIO NACIONAL DE SALUD HOSPITAL DE CORONEL",
+  "region": "Región del Biobío "
+ },
  "1057430": {
   "organismo": "SERVICIO NACIONAL DE SALUD HOSPITAL DE LOTA",
   "region": "Región del Biobío "
@@ -155,6 +159,14 @@
   "organismo": "MINISTERIO DE BIENES NACIONALES",
   "region": "Región del Ñuble"
  },
+ "1063487": {
+  "organismo": "MINISTERIO DE OBRAS PUBLICAS DIREC CION GRAL DE OO PP DCYF",
+  "region": "Región del Ñuble"
+ },
+ "1064388": {
+  "organismo": "MINISTERIO DE OBRAS PUBLICAS DIREC CION GRAL DE OO PP DCYF",
+  "region": "Región del Ñuble"
+ },
  "1069417": {
   "organismo": "I MUNICIPALIDAD DE CHILLAN",
   "region": "Región del Ñuble"
@@ -165,6 +177,10 @@
  },
  "1077195": {
   "organismo": "Comisión Chilena de Energía Nuclear",
+  "region": "Región Metropolitana de Santiago"
+ },
+ "1079713": {
+  "organismo": "DIRECCION DE LOGISTICA DE CARABINEROS",
   "region": "Región Metropolitana de Santiago"
  },
  "1080936": {
@@ -375,6 +391,10 @@
   "organismo": "Servicio Local de Educación Pública Punilla Cordillera",
   "region": "Región del Ñuble"
  },
+ "1233619": {
+  "organismo": "SERVICIO LOCAL DE EDUCACIÓN PÚBLICA MAULE COSTA",
+  "region": "Región del Maule "
+ },
  "1233833": {
   "organismo": "CORPORACION CULTURAL SOCIAL Y DEPORTIVA MUNICIPAL DE QUILICURA",
   "region": "Región Metropolitana de Santiago"
@@ -474,6 +494,14 @@
  "1369": {
   "organismo": "MINISTERIO DE OBRAS PUBLICAS DIREC CION GRAL DE OO PP DCYF",
   "region": "Región de Antofagasta "
+ },
+ "1373324": {
+  "organismo": "SERVICIO NACIONAL DEL PATRIMONIO CULTURAL",
+  "region": "Región de Atacama "
+ },
+ "1375753": {
+  "organismo": "SERVICIO LOCAL DE EDUCACIÓN PÚBLICA LOS ANDES",
+  "region": "Región de Valparaíso "
  },
  "1376": {
   "organismo": "DIRECCION GENERAL DE GENDARMERIA DE CHIL",
@@ -599,6 +627,10 @@
   "organismo": "UNIVERSIDAD DE LA SERENA",
   "region": "Región de Coquimbo "
  },
+ "1490160": {
+  "organismo": "SERVICIO LOCAL DE EDUCACIÓN PÚBLICA LOS PARQUES",
+  "region": "Región Metropolitana de Santiago"
+ },
  "1493": {
   "organismo": "I MUNICIPALIDAD DE SAN NICOLAS",
   "region": "Región del Ñuble"
@@ -618,6 +650,10 @@
  "1501729": {
   "organismo": "I MUNICIPALIDAD DE PICHIDEGUA",
   "region": "Región del Libertador General Bernardo O´Higgins"
+ },
+ "1502": {
+  "organismo": "MINISTERIO DE OBRAS PUBLICAS DIREC CION GRAL DE OO PP DCYF",
+  "region": "Región de Atacama "
  },
  "1504": {
   "organismo": "MINISTERIO DE OBRAS PUBLICAS DIREC CION GRAL DE OO PP DCYF",
@@ -679,6 +715,10 @@
   "organismo": "SERVICIO LOCAL DE EDUCACIÓN PÚBLICA TALAGANTE",
   "region": "Región Metropolitana de Santiago"
  },
+ "1558333": {
+  "organismo": "SERVICIO LOCAL DE EDUCACIÓN PÚBLICA DEL RELONCAVÍ",
+  "region": "Región de los Lagos "
+ },
  "1561228": {
   "organismo": "SERVICIO LOCAL DE EDUCACIÓN PÚBLICA ANTOFAGASTA",
   "region": "Región de Antofagasta "
@@ -722,6 +762,10 @@
  "1685": {
   "organismo": "SUBSECRETARIA DE SALUD PUBLICA",
   "region": "Región de la Araucanía "
+ },
+ "1692": {
+  "organismo": "SERVICIO NACIONAL DE SALUD HOSPITAL DE COCHRANE",
+  "region": "Región Aysén del General Carlos Ibáñez del Campo"
  },
  "1696": {
   "organismo": "CORP ADMINISTRATIVA DEL PODER JUDICIAL",
@@ -1000,6 +1044,10 @@
   "region": "Región de Magallanes y de la Antártica"
  },
  "2351": {
+  "organismo": "I MUNICIPALIDAD DE PUNTA ARENAS",
+  "region": "Región de Magallanes y de la Antártica"
+ },
+ "2354": {
   "organismo": "I MUNICIPALIDAD DE PUNTA ARENAS",
   "region": "Región de Magallanes y de la Antártica"
  },
@@ -1299,6 +1347,10 @@
   "organismo": "I MUNICIPALIDAD DE LA LIGUA",
   "region": "Región de Valparaíso "
  },
+ "2783": {
+  "organismo": "I MUNICIPALIDAD DE LA LIGUA",
+  "region": "Región de Valparaíso "
+ },
  "2784": {
   "organismo": "I MUNICIPALIDAD DE LA LIGUA",
   "region": "Región de Valparaíso "
@@ -1407,6 +1459,10 @@
   "organismo": "I MUNICIPALIDAD DE COINCO",
   "region": "Región del Libertador General Bernardo O´Higgins"
  },
+ "3015": {
+  "organismo": "I MUNICIPALIDAD DE LA CRUZ",
+  "region": "Región de Valparaíso "
+ },
  "3017": {
   "organismo": "I MUNICIPALIDAD DE LOTA",
   "region": "Región del Biobío "
@@ -1451,6 +1507,10 @@
   "organismo": "I MUNICIPALIDAD DE LAGO RANCO",
   "region": "Región de Los Ríos"
  },
+ "3149": {
+  "organismo": "I MUNICIPALIDAD DE MARIA ELENA",
+  "region": "Región de Antofagasta "
+ },
  "3151": {
   "organismo": "I MUNICIPALIDAD DE LONCOCHE",
   "region": "Región de la Araucanía "
@@ -1474,6 +1534,10 @@
  "3181": {
   "organismo": "ILUSTRE MUNICIPALIDAD DE MACHALI",
   "region": "Región del Libertador General Bernardo O´Higgins"
+ },
+ "3196": {
+  "organismo": "DIRECCION DE ABASTECIMIENTO DE LA ARMADA",
+  "region": "Región de Los Ríos"
  },
  "3199": {
   "organismo": "I MUNICIPALIDAD DE LONCOCHE",
@@ -1695,6 +1759,10 @@
   "organismo": "I MUNICIPALIDAD DE QUILLECO",
   "region": "Región del Biobío "
  },
+ "3654": {
+  "organismo": "DIVISION LOGISTICA DEL EJERCITO",
+  "region": "Región Metropolitana de Santiago"
+ },
  "3656": {
   "organismo": "I MUNICIPALIDAD DE REQUINOA",
   "region": "Región del Libertador General Bernardo O´Higgins"
@@ -1875,6 +1943,10 @@
   "organismo": "I MUNICIPALIDAD DE SANTA CRUZ",
   "region": "Región del Libertador General Bernardo O´Higgins"
  },
+ "3865": {
+  "organismo": "I MUNICIPALIDAD DE PRIMAVERA",
+  "region": "Región de Magallanes y de la Antártica"
+ },
  "387": {
   "organismo": "I MUNICIPALIDAD DE LOS MUERMOS",
   "region": "Región de los Lagos "
@@ -1987,6 +2059,10 @@
   "organismo": "I MUNICIPALIDAD DE PUCHUNCAVI",
   "region": "Región de Valparaíso "
  },
+ "4020": {
+  "organismo": "I MUNICIPALIDAD DE CANETE",
+  "region": "Región del Biobío "
+ },
  "4022": {
   "organismo": "ILUSTRE MUNICIPALIDAD DE PUTRE",
   "region": "Región de Arica y Parinacota"
@@ -1998,6 +2074,10 @@
  "4024": {
   "organismo": "ILUSTRE MUNICIPALIDAD DE SAN CARLOS",
   "region": "Región del Ñuble"
+ },
+ "4031": {
+  "organismo": "ILUSTRE MUNICIPALIDAD DE CAMINA",
+  "region": "Región de Tarapacá  "
  },
  "4034": {
   "organismo": "I MUNICIPALIDAD DE CANETE",
@@ -2140,6 +2220,10 @@
   "region": "Región de los Lagos "
  },
  "4202": {
+  "organismo": "I MUNICIPALIDAD DE CURACAVI",
+  "region": "Región Metropolitana de Santiago"
+ },
+ "4205": {
   "organismo": "I MUNICIPALIDAD DE CURACAVI",
   "region": "Región Metropolitana de Santiago"
  },
@@ -2330,6 +2414,10 @@
  "4589": {
   "organismo": "ILUSTRE MUNICIPALIDAD DE TORRES DEL PAIN",
   "region": "Región de Magallanes y de la Antártica"
+ },
+ "4591": {
+  "organismo": "MINISTERIO DE OBRAS PUBLICAS DIREC CION GRAL DE OO PP DCYF",
+  "region": "Región del Libertador General Bernardo O´Higgins"
  },
  "4592": {
   "organismo": "MINISTERIO DE OBRAS PUBLICAS DIREC CION GRAL DE OO PP DCYF",
@@ -2643,6 +2731,10 @@
   "organismo": "DIRECCION GENERAL DE GENDARMERIA DE CHIL",
   "region": "Región de Los Ríos"
  },
+ "5750": {
+  "organismo": "MINISTERIO DE OBRAS PUBLICAS DIREC CION GRAL DE OO PP DCYF",
+  "region": "Región de Arica y Parinacota"
+ },
  "5752": {
   "organismo": "I MUNICIPALIDAD DE TALCAHUANO",
   "region": "Región del Biobío "
@@ -2810,6 +2902,10 @@
  "707418": {
   "organismo": "FUNDACION EDUCACIONAL PARA EL DESAROLLO INTEGRAL DE LA NIÑEZ",
   "region": "Región de Coquimbo "
+ },
+ "707420": {
+  "organismo": "FUNDACION EDUCACIONAL PARA EL DESAROLLO INTEGRAL DE LA NIÑEZ",
+  "region": "Región del Maule "
  },
  "707422": {
   "organismo": "FUNDACION EDUCACIONAL PARA EL DESAROLLO INTEGRAL DE LA NIÑEZ",
