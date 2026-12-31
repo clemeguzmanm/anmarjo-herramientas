@@ -167,6 +167,20 @@
   "visibilidad_monto": 0,
   "visita": null
  },
+ "1064388-6-O126": {
+  "cierre": "2027-02-11T15:00:00",
+  "comuna": "Chillán",
+  "descripcion": "CONSULTORÍA CONSTRUCCIÓN FISCALÍA LOCAL DE YUNGAY",
+  "monto": null,
+  "nombre": "CONSULTORÍA: CONSTRUCCIÓN FISCALÍA LOCAL DE YUNGAY",
+  "organismo": "MINISTERIO DE OBRAS PUBLICAS DIREC CION GRAL DE OO PP DCYF",
+  "primera_vez": "2026-12-31",
+  "region": "Región del Ñuble",
+  "tipo": "O1",
+  "unidad": "Dirección de Arquitectura - XVI Región de Ñuble",
+  "visibilidad_monto": 0,
+  "visita": null
+ },
  "1064388-7-O126": {
   "cierre": "2027-01-28T10:00:00",
   "comuna": "Chillán",
@@ -389,6 +403,20 @@
   "tipo": "LP",
   "unidad": "I MUNICIPALIDAD DE SAN NICOLAS",
   "visibilidad_monto": 0,
+  "visita": null
+ },
+ "1559075-2-LP26": {
+  "cierre": "2027-01-11T16:04:00",
+  "comuna": "Coelemu",
+  "descripcion": "Contratación de personal para servicios generales y obras menores",
+  "monto": 102016807.0,
+  "nombre": "Servicios generales y obras menores comuna de Coelemu",
+  "organismo": "I MUNICIPALIDAD DE COELEMU",
+  "primera_vez": "2026-12-31",
+  "region": "Región del Ñuble",
+  "tipo": "LP",
+  "unidad": "ADMINISTRACIÓN",
+  "visibilidad_monto": 1,
   "visita": null
  },
  "2129-14-LP26": {
@@ -867,6 +895,20 @@
   "visibilidad_monto": 0,
   "visita": null
  },
+ "4121-42-LR26": {
+  "cierre": "2027-02-01T15:00:00",
+  "comuna": "Ninhue",
+  "descripcion": "El servicio comprende: Recolección de residuos sólidos, Retiro de ramas y hojas en zona urbana, Aseo y limpieza de calles y plazas urbanas, Apoyo en limpieza antes y después en las celebraciones de la comuna.",
+  "monto": null,
+  "nombre": "PROVISIÓN PERSONAL SERVICIO ASEO Y ORNATO NINHUE",
+  "organismo": "I MUNICIPALIDAD DE NINHUE",
+  "primera_vez": "2026-12-31",
+  "region": "Región del Ñuble",
+  "tipo": "LR",
+  "unidad": "Municipalidad De Ninhue-Secretaria Planificacion",
+  "visibilidad_monto": 0,
+  "visita": null
+ },
  "4174-46-LP26": {
   "cierre": "2026-12-30T15:00:00",
   "comuna": "Quirihue",
@@ -875,6 +917,20 @@
   "nombre": "CONSTRUCCIÓN CUBIERTA MULTIUSO LOS REMATES",
   "organismo": "Ilustre Municipalidad de Quirihue",
   "primera_vez": "2026-12-22",
+  "region": "Región del Ñuble",
+  "tipo": "LP",
+  "unidad": "Secplan",
+  "visibilidad_monto": 1,
+  "visita": null
+ },
+ "4174-49-LP26": {
+  "cierre": "2027-01-19T15:00:00",
+  "comuna": "Quirihue",
+  "descripcion": "La licitación comprende una única línea de contratación, denominada CONVENIO DE SUMINISTRO DEL SERVICIO DE MANTENCIÓN, REPARACIÓN Y SUMINISTRO DE REPUESTOS DEL PARQUE AUTOMOTRIZ Y MAQUINARIA MUNICIPAL, integrada inicialmente por 32 vehículos, maquinarias y equipos individualizados en las Bases Técnicas. La adjudicación será integral a un único proveedor. El alcance y las condiciones específicas se establecen en las presentes Bases Administrativas y Bases Técnicas.",
+  "monto": 175000000.0,
+  "nombre": "MANTENCIÓN REPARACIÓN Y SUMINISTRO DE REPUESTOS",
+  "organismo": "Ilustre Municipalidad de Quirihue",
+  "primera_vez": "2026-12-31",
   "region": "Región del Ñuble",
   "tipo": "LP",
   "unidad": "Secplan",
@@ -893,6 +949,20 @@
   "tipo": "LE",
   "unidad": "DAF",
   "visibilidad_monto": 0,
+  "visita": null
+ },
+ "4253-23-LR26": {
+  "cierre": "2027-03-01T15:05:00",
+  "comuna": "San Fabián",
+  "descripcion": "fectúa una licitación pública para recibir ofertas y adjudicar las obras de “CONSTRUCCIÓN SISTEMA DE ALCANTARILLADO Y P.T.A.S LOCALIDAD DE SAN FABIÁN DE ALICO”, de acuerdo con las especificaciones técnicas y planimetría elaboradas por la Secretaría de Planificación de la municipalidad. La construcción se realizará en conformidad con los antecedente proporcionados en esta plataforma.",
+  "monto": 9059510000.0,
+  "nombre": "CONSTRUCCIÓN SISTEMA DE ALCANTARILLADO Y P.T.A.S",
+  "organismo": "I MUNICIPALIDAD DE SAN FABIAN",
+  "primera_vez": "2026-12-31",
+  "region": "Región del Ñuble",
+  "tipo": "LR",
+  "unidad": "Secplan",
+  "visibilidad_monto": 1,
   "visita": null
  },
  "4328-44-LP26": {
