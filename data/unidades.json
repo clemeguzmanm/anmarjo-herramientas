@@ -171,6 +171,10 @@
   "organismo": "MINISTERIO DE OBRAS PUBLICAS DIREC CION GRAL DE OO PP DCYF",
   "region": "Región del Ñuble"
  },
+ "1068829": {
+  "organismo": "MINISTERIO DE OBRAS PUBLICAS DIREC CION GRAL DE OO PP DCYF",
+  "region": "Región del Ñuble"
+ },
  "1069417": {
   "organismo": "I MUNICIPALIDAD DE CHILLAN",
   "region": "Región del Ñuble"
@@ -210,6 +214,10 @@
  "1089561": {
   "organismo": "DIRECCION DEL TRABAJO",
   "region": "Región del Ñuble"
+ },
+ "1095": {
+  "organismo": "MINISTERIO DE OBRAS PUBLICAS DIREC CION GRAL DE OO PP DCYF",
+  "region": "Región de los Lagos "
  },
  "1096351": {
   "organismo": "I MUNICIPALIDAD DE LAS CABRAS",
@@ -286,6 +294,10 @@
  "1171317": {
   "organismo": "I MUNICIPALIDAD DE CHILLAN",
   "region": "Región del Ñuble"
+ },
+ "1172239": {
+  "organismo": "SERVICIO LOCAL DE EDUCACION PUBLICA DE VALPARAISO",
+  "region": "Región de Valparaíso "
  },
  "1175": {
   "organismo": "SERVICIO DE SALUD ARAUCANIA SUR",
@@ -379,6 +391,10 @@
   "organismo": "CORP MUNICIPAL DE DESARROLLO SOCIAL DE NUNOA",
   "region": "Región Metropolitana de Santiago"
  },
+ "1224974": {
+  "organismo": "CORP CULTURAL DE OSORNO",
+  "region": "Región de los Lagos "
+ },
  "1227338": {
   "organismo": "CORPORACION CULTURAL DE PENALOLEN",
   "region": "Región Metropolitana de Santiago"
@@ -418,6 +434,10 @@
  "1238111": {
   "organismo": "CORPORACION CULTURAL DE LA REINA",
   "region": "Región Metropolitana de Santiago"
+ },
+ "1262": {
+  "organismo": "MINISTERIO DE OBRAS PUBLICAS DIREC CION GRAL DE OO PP DCYF",
+  "region": "Región de Arica y Parinacota"
  },
  "1263": {
   "organismo": "MINISTERIO DE OBRAS PUBLICAS DIREC CION GRAL DE OO PP DCYF",
@@ -478,6 +498,10 @@
  "1336": {
   "organismo": "MINISTERIO DE OBRAS PUBLICAS DIREC CION GRAL DE OO PP DCYF",
   "region": "Región de los Lagos "
+ },
+ "1340": {
+  "organismo": "MINISTERIO DE OBRAS PUBLICAS DIREC CION GRAL DE OO PP DCYF",
+  "region": "Región de Los Ríos"
  },
  "1343645": {
   "organismo": "I MUNICIPALIDAD DE O HIGGINS",
@@ -566,6 +590,10 @@
  "1421": {
   "organismo": "CORP NACIONAL FORESTAL",
   "region": "Región del Maule "
+ },
+ "1422256": {
+  "organismo": "ASOCIACION PARQUE CULTURAL DE VALPARAISO",
+  "region": "Región de Valparaíso "
  },
  "1422492": {
   "organismo": "COMISION ADMINISTRATIVA PARQUE PEDRO DEL RIO ZANARTU",
@@ -762,6 +790,10 @@
  "1575": {
   "organismo": "JUNTA NACIONAL DE JARDINES         INFANTILES",
   "region": "Región del Libertador General Bernardo O´Higgins"
+ },
+ "1576": {
+  "organismo": "JUNTA NACIONAL DE JARDINES         INFANTILES",
+  "region": "Región del Biobío "
  },
  "1593": {
   "organismo": "SUPERINTENDENCIA DE SERVICIOS SANITARIOS",
@@ -990,6 +1022,10 @@
  "2157": {
   "organismo": "SERVICIO NAC DE SALUD HOSPITAL TRAUMATOLOGICO",
   "region": "Región del Biobío "
+ },
+ "2173": {
+  "organismo": "CORP ADMINISTRATIVA DEL PODER JUDICIAL",
+  "region": "Región Metropolitana de Santiago"
  },
  "2176": {
   "organismo": "CORP ADMINISTRATIVA DEL PODER JUDICIAL",
@@ -1319,6 +1355,10 @@
   "organismo": "I MUNICIPALIDAD DE VITACURA",
   "region": "Región Metropolitana de Santiago"
  },
+ "2670": {
+  "organismo": "I MUNICIPALIDAD DE CONCEPCION",
+  "region": "Región del Biobío "
+ },
  "2673": {
   "organismo": "ILUSTRE MUNICIPALIDAD DE MELIPILLA",
   "region": "Región Metropolitana de Santiago"
@@ -1642,6 +1682,10 @@
  "3250": {
   "organismo": "DIRECCION DE ABASTECIMIENTO DE LA ARMADA",
   "region": "Región de los Lagos "
+ },
+ "3267": {
+  "organismo": "I MUNICIPALIDAD DE RIO HURTADO",
+  "region": "Región de Coquimbo "
  },
  "3268": {
   "organismo": "FUERZA AEREA DE CHILE COMANDO LOGISTICO",
@@ -2107,6 +2151,10 @@
   "organismo": "I MUNICIPALIDAD DE FREIRE",
   "region": "Región de la Araucanía "
  },
+ "3938": {
+  "organismo": "ILUSTRE MUNICIPALIDAD DE CURARREHUE",
+  "region": "Región de la Araucanía "
+ },
  "3945": {
   "organismo": "I MUNICIPALIDAD DE LOS ALAMOS DEPTO COMUNAL",
   "region": "Región del Biobío "
@@ -2358,6 +2406,10 @@
  "4284": {
   "organismo": "I MUNICIPALIDAD DE CUNCO",
   "region": "Región de la Araucanía "
+ },
+ "4291": {
+  "organismo": "UNIVERSIDAD DE ANTOFAGASTA",
+  "region": "Región de Antofagasta "
  },
  "4295": {
   "organismo": "ILUSTRE MUNICIPALIDAD DE LA SERENA",
@@ -2645,6 +2697,10 @@
  },
  "5178": {
   "organismo": "UNIVERSIDAD DE CHILE",
+  "region": "Región Metropolitana de Santiago"
+ },
+ "5195": {
+  "organismo": "DIVISION LOGISTICA DEL EJERCITO",
   "region": "Región Metropolitana de Santiago"
  },
  "522": {
@@ -2963,6 +3019,10 @@
   "organismo": "SERVICIO DE SALUD DE ARICA Y PARINACOTA",
   "region": "Región de Arica y Parinacota"
  },
+ "638": {
+  "organismo": "SERVIU REGION DE MAGALLANES Y DE LA ANTARTICA CHILENA",
+  "region": "Región de Magallanes y de la Antártica"
+ },
  "642": {
   "organismo": "SERVICIO DE VIVIENDA Y URBANIZACION VI REGION",
   "region": "Región del Libertador General Bernardo O´Higgins"
@@ -3015,6 +3075,10 @@
   "organismo": "MINISTERIO PUBLICO",
   "region": "Región del Libertador General Bernardo O´Higgins"
  },
+ "701426": {
+  "organismo": "I MUNICIPALIDAD DE COLLIPULLI",
+  "region": "Región de la Araucanía "
+ },
  "702988": {
   "organismo": "DIVISION LOGISTICA DEL EJERCITO",
   "region": "Región de Magallanes y de la Antártica"
@@ -3022,6 +3086,10 @@
  "703036": {
   "organismo": "I MUNICIPALIDAD DE CANELA",
   "region": "Región de Coquimbo "
+ },
+ "707409": {
+  "organismo": "FUNDACION EDUCACIONAL PARA EL DESAROLLO INTEGRAL DE LA NIÑEZ",
+  "region": "Región de Arica y Parinacota"
  },
  "707412": {
   "organismo": "FUNDACION EDUCACIONAL PARA EL DESAROLLO INTEGRAL DE LA NIÑEZ",
@@ -3211,6 +3279,10 @@
   "organismo": "I MUNICIPALIDAD DE HUALANE",
   "region": "Región del Maule "
  },
+ "846": {
+  "organismo": "JUNTA NACIONAL DE JARDINES         INFANTILES",
+  "region": "Región de Atacama "
+ },
  "847": {
   "organismo": "JUNTA NACIONAL DE JARDINES         INFANTILES",
   "region": "Región de Valparaíso "
@@ -3222,6 +3294,10 @@
  "852": {
   "organismo": "JUNTA NACIONAL DE JARDINES         INFANTILES",
   "region": "Región de la Araucanía "
+ },
+ "854": {
+  "organismo": "JUNTA NACIONAL DE JARDINES         INFANTILES",
+  "region": "Región Aysén del General Carlos Ibáñez del Campo"
  },
  "857": {
   "organismo": "SERVICIO NACIONAL DE LA DISCAPACIDAD",
@@ -3263,6 +3339,10 @@
   "organismo": "MINISTERIO DE OBRAS PUBLICAS DIREC CION GRAL DE OO PP DCYF",
   "region": "Región de Antofagasta "
  },
+ "898": {
+  "organismo": "SERVICIO DE SALUD VALPARAISO SAN ANTONIO",
+  "region": "Región de Valparaíso "
+ },
  "899": {
   "organismo": "SERVICIO DE SALUD VALPARAISO SAN ANTONIO",
   "region": "Región de Valparaíso "
@@ -3282,6 +3362,10 @@
  "906973": {
   "organismo": "I MUNICIPALIDAD DE VICHUQUEN",
   "region": "Región del Maule "
+ },
+ "911089": {
+  "organismo": "DIVISION LOGISTICA DEL EJERCITO",
+  "region": "Región Aysén del General Carlos Ibáñez del Campo"
  },
  "920802": {
   "organismo": "DIVISION LOGISTICA DEL EJERCITO",
